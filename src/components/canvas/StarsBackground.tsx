@@ -7,7 +7,6 @@ import WebGLErrorBoundary from "./WebGLErrorBoundary";
 import { useIntersectionObserver } from "../../hooks/useIntersectionObserver";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { usePageVisibility } from "../../hooks/usePageVisibility";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
 
 function generateSpherePoints(count: number, radius: number): Float32Array {
   const points = new Float32Array(count * 3);
@@ -25,20 +24,14 @@ function generateSpherePoints(count: number, radius: number): Float32Array {
   return points;
 }
 
-const StarsBackground = ({
-  isMobile,
-  reducedMotion,
-}: {
-  isMobile: boolean;
-  reducedMotion: boolean;
-}) => {
+const StarsBackground = ({ isMobile }: { isMobile: boolean }) => {
   const ref = useRef<THREE.Points>(null);
   const [sphere] = useState<Float32Array>(() =>
     generateSpherePoints(isMobile ? 500 : 900, 1.4)
   );
 
   useFrame((_state, delta) => {
-    if (!ref.current || reducedMotion) return;
+    if (!ref.current) return;
     const dt = Math.min(delta, 0.05);
     ref.current.rotation.x -= dt / 20;
     ref.current.rotation.y -= dt / 25;
@@ -62,7 +55,6 @@ const StarsBackground = ({
 
 const StarsBackgroundCanvas = () => {
   const isMobile = useMediaQuery("(max-width: 768px)");
-  const reducedMotion = useReducedMotion();
   const isVisible = usePageVisibility();
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useIntersectionObserver(containerRef, true);
@@ -73,11 +65,11 @@ const StarsBackgroundCanvas = () => {
         <Canvas
           camera={{ position: [0, 0, 1] }}
           dpr={[1, 1]}
-          frameloop={isInView && isVisible && !reducedMotion ? "always" : "never"}
+          frameloop={isInView && isVisible ? "always" : "never"}
           gl={{ preserveDrawingBuffer: false, antialias: false, powerPreference: "low-power" }}
         >
           <Suspense fallback={null}>
-            <StarsBackground isMobile={isMobile} reducedMotion={reducedMotion} />
+            <StarsBackground isMobile={isMobile} />
           </Suspense>
           <Preload all />
         </Canvas>

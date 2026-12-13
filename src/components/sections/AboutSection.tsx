@@ -6,7 +6,6 @@ import { config } from "../../constants/config";
 import { Header } from "../atoms/Header";
 import { styles } from "../../constants/styles";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { fadeIn } from "../../utils/motion";
 import type { TService } from "../../types";
 import UserProfileCard from "../UserProfileCard";
@@ -106,9 +105,7 @@ const ServiceCard: React.FC<IServiceCardProps> = ({
 );
 
 const AboutSection = () => {
-  const canHover = useMediaQuery("(hover: hover)");
-  const reducedMotion = useReducedMotion();
-  const enableTilt = canHover && !reducedMotion;
+  const enableTilt = useMediaQuery("(hover: hover)");
 
   return (
     <m.section

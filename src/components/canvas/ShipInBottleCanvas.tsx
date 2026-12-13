@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useRef } from "react";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   ContactShadows,
@@ -9,20 +9,24 @@ import {
 } from "@react-three/drei";
 import * as THREE from "three";
 
-import CanvasLoader from "../layout/CanvasLoader";
+import { CanvasLoadingOverlay } from "../layout/CanvasLoader";
 import WebGLErrorBoundary from "./WebGLErrorBoundary";
 import { useIntersectionObserver } from "../../hooks/useIntersectionObserver";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { usePageVisibility } from "../../hooks/usePageVisibility";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { getModelPath, isConstrainedDevice } from "../../utils/deviceTier";
-import { preloadModel, useOptimizedGLTF } from "../../utils/modelLoader";
+import {
+  preloadModel,
+  setModelProgress,
+  useModelProgress,
+  useOptimizedGLTF,
+} from "../../utils/modelLoader";
 
 interface IShipProps {
   isMobile: boolean;
   isConstrained: boolean;
-  reducedMotion: boolean;
   shipUrl: string;
+  onLoaded: () => void;
 }
 
 function applyAnisotropy(mat: THREE.Material, maxAniso: number) {
@@ -35,39 +39,36 @@ function applyAnisotropy(mat: THREE.Material, maxAniso: number) {
   }
 }
 
-const ShipInBottle: React.FC<IShipProps> = ({
-  isMobile,
-  isConstrained,
-  reducedMotion,
-  shipUrl,
-}) => {
+const ShipInBottle: React.FC<IShipProps> = ({ isMobile, isConstrained, shipUrl, onLoaded }) => {
   const { scene } = useOptimizedGLTF(shipUrl);
   const { gl } = useThree();
   const pivotRef = useRef<THREE.Group>(null);
+  const useLightGlass = isMobile || isConstrained;
 
   const clonedScene = useMemo(() => {
     const clone = scene.clone(true);
-    const maxAniso = Math.min(gl.capabilities.getMaxAnisotropy(), isConstrained ? 2 : 8);
+    const maxAniso = Math.min(gl.capabilities.getMaxAnisotropy(), useLightGlass ? 2 : 8);
 
     clone.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
-        mesh.castShadow = !isConstrained;
-        mesh.receiveShadow = !isConstrained;
+        mesh.castShadow = !useLightGlass;
+        mesh.receiveShadow = !useLightGlass;
 
         if (mesh.material) {
           const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
           const clonedMats = mats.map((raw) => {
             const mat = raw.clone() as THREE.MeshPhysicalMaterial;
-            mat.envMapIntensity = isConstrained ? 0.9 : 1.35;
+            mat.envMapIntensity = useLightGlass ? 1.45 : 1.35;
             applyAnisotropy(mat, maxAniso);
 
-            if (isConstrained && "transmission" in mat && mat.transmission > 0) {
+            // Replace costly double-pass transmission glass on mobile with glossy single-pass glass
+            if (useLightGlass && "transmission" in mat && mat.transmission > 0) {
               mat.transmission = 0;
               mat.transparent = true;
-              mat.opacity = 0.28;
-              mat.roughness = 0.08;
-              mat.metalness = 0.15;
+              mat.opacity = 0.26;
+              mat.roughness = 0.06;
+              mat.metalness = 0.2;
               mat.depthWrite = false;
             }
             mat.needsUpdate = true;
@@ -79,7 +80,12 @@ const ShipInBottle: React.FC<IShipProps> = ({
     });
 
     return clone;
-  }, [scene, gl, isConstrained]);
+  }, [scene, gl, useLightGlass]);
+
+  useEffect(() => {
+    setModelProgress(shipUrl, 100);
+    onLoaded();
+  }, [shipUrl, onLoaded, clonedScene]);
 
   useEffect(() => {
     return () => {
@@ -94,7 +100,7 @@ const ShipInBottle: React.FC<IShipProps> = ({
   }, [clonedScene]);
 
   useFrame((state, delta) => {
-    if (!pivotRef.current || reducedMotion) return;
+    if (!pivotRef.current) return;
     const t = state.clock.getElapsedTime();
     const dt = Math.min(delta, 0.05);
 
@@ -115,7 +121,7 @@ const ShipInBottle: React.FC<IShipProps> = ({
   return (
     <group>
       {/* Procedural Studio HDRI Environment (zero external CDN fetch) */}
-      <Environment resolution={isConstrained ? 64 : 256}>
+      <Environment resolution={useLightGlass ? 64 : 128}>
         <group rotation={[-Math.PI / 3, 0, 1]}>
           <Lightformer
             form="circle"
@@ -157,8 +163,8 @@ const ShipInBottle: React.FC<IShipProps> = ({
         position={[8, 14, 8]}
         intensity={2.5}
         color="#fffbeb"
-        castShadow={!isConstrained}
-        shadow-mapSize={isMobile ? [512, 512] : [1024, 1024]}
+        castShadow={!useLightGlass}
+        shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0001}
       />
 
@@ -181,7 +187,7 @@ const ShipInBottle: React.FC<IShipProps> = ({
       {!isConstrained && (
         <ContactShadows
           frames={1}
-          resolution={256}
+          resolution={isMobile ? 128 : 256}
           position={isMobile ? [0, -1.1, 0] : [3.5, -0.75, 0]}
           opacity={isMobile ? 0.5 : 0.6}
           scale={isMobile ? 3.6 : 4.5}
@@ -196,37 +202,46 @@ const ShipInBottle: React.FC<IShipProps> = ({
 
 const ShipInBottleCanvas: React.FC = () => {
   const isMobile = useMediaQuery("(max-width: 768px)");
-  const reducedMotion = useReducedMotion();
   const isVisible = usePageVisibility();
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useIntersectionObserver(containerRef, true);
   const isConstrained = useMemo(() => isConstrainedDevice(), []);
   const shipUrl = useMemo(() => getModelPath("ship", isConstrained), [isConstrained]);
+  const progress = useModelProgress(shipUrl);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     preloadModel(shipUrl);
   }, [shipUrl]);
 
+  const useLightMobile = isMobile || isConstrained;
+
   return (
-    <div ref={containerRef} className="h-full w-full">
+    <div ref={containerRef} className="relative h-full w-full">
+      <CanvasLoadingOverlay
+        progress={progress}
+        visible={!loaded}
+        label="Loading Vessel"
+        className="md:pl-[38%]"
+      />
       <WebGLErrorBoundary fallbackLabel="3D Ship in a Bottle requires WebGL">
         <Canvas
-          shadows={!isConstrained}
+          shadows={!useLightMobile}
           frameloop={isInView && isVisible ? "always" : "never"}
-          dpr={isConstrained ? [1, 1] : isMobile ? [1, 1.5] : [1, 2]}
+          dpr={isConstrained ? [1, 1] : isMobile ? [1, 1.25] : [1, 1.5]}
           camera={{
             position: isMobile ? [0, 2.2, 13] : [16, 2.5, 6],
             fov: isMobile ? 34 : 26,
           }}
           gl={{
             preserveDrawingBuffer: false,
-            powerPreference: isConstrained ? "low-power" : "high-performance",
-            antialias: !isConstrained,
+            powerPreference: useLightMobile ? "low-power" : "high-performance",
+            antialias: !useLightMobile,
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.08,
           }}
         >
-          <Suspense fallback={<CanvasLoader />}>
+          <Suspense fallback={null}>
             {!isMobile && (
               <OrbitControls
                 enablePan={false}
@@ -239,8 +254,8 @@ const ShipInBottleCanvas: React.FC = () => {
             <ShipInBottle
               isMobile={isMobile}
               isConstrained={isConstrained}
-              reducedMotion={reducedMotion}
               shipUrl={shipUrl}
+              onLoaded={() => setLoaded(true)}
             />
           </Suspense>
           <Preload all />

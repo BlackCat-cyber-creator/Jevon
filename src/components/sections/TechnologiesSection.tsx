@@ -1,10 +1,8 @@
-import { useState, useRef, Suspense, useEffect, memo, useCallback, useMemo } from "react";
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, PerspectiveCamera, Preload, View, useTexture } from "@react-three/drei";
+import React, { useState, useRef, useEffect, useLayoutEffect, memo, useCallback, useMemo } from "react";
+import { useTexture } from "@react-three/drei";
 import { m, AnimatePresence } from "framer-motion";
-import * as THREE from "three";
 
-import { TechBallMesh } from "../canvas/TechBall";
+import { TechBallsCanvas, type IDragOffset, type ISlotRect } from "../canvas/TechBall";
 import WebGLErrorBoundary from "../canvas/WebGLErrorBoundary";
 import { techClusters, technologies } from "../../constants/technologies";
 import { config } from "../../constants/config";
@@ -13,46 +11,126 @@ import { styles } from "../../constants/styles";
 import { useIntersectionObserver } from "../../hooks/useIntersectionObserver";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { usePageVisibility } from "../../hooks/usePageVisibility";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { isConstrainedDevice } from "../../utils/deviceTier";
 import type { TTechnology } from "../../types";
+
+const TECH_ICONS = technologies.map((t) => t.icon);
 
 const TechnologyItem = memo(
   ({
     technology,
+    globalIndex,
     isActive,
-    seed,
     isMobile,
-    reducedMotion,
+    registerSlot,
+    dragRef,
     onTogglePin,
     onHover,
     onUnhover,
   }: {
     technology: TTechnology;
+    globalIndex: number;
     isActive: boolean;
-    seed: number;
     isMobile: boolean;
-    reducedMotion: boolean;
+    registerSlot: (index: number, el: HTMLDivElement | null) => void;
+    dragRef: React.RefObject<IDragOffset[]>;
     onTogglePin: (tech: TTechnology) => void;
     onHover: (tech: TTechnology) => void;
     onUnhover: () => void;
   }) => {
-    const handleClick = useCallback(() => onTogglePin(technology), [onTogglePin, technology]);
+    const dragStartRef = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+    const [tooltipShiftX, setTooltipShiftX] = useState(0);
+    const itemRef = useRef<HTMLDivElement>(null);
+
+    const setSlotRef = useCallback(
+      (el: HTMLDivElement | null) => registerSlot(globalIndex, el),
+      [globalIndex, registerSlot]
+    );
+
+    // Clamp tooltip horizontally before paint so it never clips outside narrow mobile viewports
+    useLayoutEffect(() => {
+      if (!isActive || !itemRef.current) return;
+      const rect = itemRef.current.getBoundingClientRect();
+      const tooltipHalf = isMobile ? 112 : 128;
+      const center = rect.left + rect.width / 2;
+      const minCenter = tooltipHalf + 12;
+      const maxCenter = window.innerWidth - tooltipHalf - 12;
+      if (center < minCenter) {
+        setTooltipShiftX(minCenter - center);
+      } else if (center > maxCenter) {
+        setTooltipShiftX(maxCenter - center);
+      } else {
+        setTooltipShiftX(0);
+      }
+    }, [isActive, isMobile]);
+
+    const handleClick = useCallback(() => {
+      if (dragStartRef.current?.moved) {
+        dragStartRef.current = null;
+        return;
+      }
+      onTogglePin(technology);
+    }, [onTogglePin, technology]);
+
     const handlePointerEnter = useCallback(
       (e: React.PointerEvent) => {
-        if (e.pointerType === "mouse") onHover(technology);
+        if (!isMobile && e.pointerType === "mouse") onHover(technology);
       },
-      [onHover, technology]
+      [isMobile, onHover, technology]
     );
+
     const handlePointerLeave = useCallback(
       (e: React.PointerEvent) => {
-        if (e.pointerType === "mouse") onUnhover();
+        if (!isMobile && e.pointerType === "mouse") onUnhover();
       },
-      [onUnhover]
+      [isMobile, onUnhover]
+    );
+
+    const handlePointerDown = useCallback(
+      (e: React.PointerEvent) => {
+        if (isMobile || e.pointerType !== "mouse") return;
+        dragStartRef.current = { x: e.clientX, y: e.clientY, moved: false };
+        const d = dragRef.current[globalIndex];
+        if (d) d.dragging = true;
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      },
+      [dragRef, globalIndex, isMobile]
+    );
+
+    const handlePointerMove = useCallback(
+      (e: React.PointerEvent) => {
+        const start = dragStartRef.current;
+        if (!start || isMobile) return;
+        const dx = e.clientX - start.x;
+        const dy = e.clientY - start.y;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+          start.moved = true;
+        }
+        const d = dragRef.current[globalIndex];
+        if (d) {
+          d.ry = Math.max(-1.0, Math.min(1.0, d.ry + dx * 0.01));
+          d.rx = Math.max(-0.55, Math.min(0.55, d.rx + dy * 0.01));
+        }
+        start.x = e.clientX;
+        start.y = e.clientY;
+      },
+      [dragRef, globalIndex, isMobile]
+    );
+
+    const handlePointerUp = useCallback(
+      (e: React.PointerEvent) => {
+        const d = dragRef.current[globalIndex];
+        if (d) d.dragging = false;
+        if ((e.currentTarget as HTMLElement).hasPointerCapture?.(e.pointerId)) {
+          (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+        }
+      },
+      [dragRef, globalIndex]
     );
 
     return (
       <div
+        ref={itemRef}
         className="group flex flex-col items-center justify-center relative select-none cursor-pointer"
         onClick={handleClick}
         onPointerEnter={handlePointerEnter}
@@ -61,70 +139,66 @@ const TechnologyItem = memo(
         {/* Tooltip Card directly above tapped/hovered ball */}
         <AnimatePresence>
           {isActive && (
-            <m.div
-              role="tooltip"
-              initial={{ opacity: 0, y: 6, x: "-50%", scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, x: "-50%", scale: 1 }}
-              exit={{ opacity: 0, y: 6, x: "-50%", scale: 0.95 }}
-              transition={{ duration: 0.15 }}
-              style={{ left: "50%" }}
-              className="absolute bottom-full mb-2.5 w-56 sm:w-64 rounded-2xl border border-amber-400/40 bg-slate-950/95 p-3 shadow-2xl backdrop-blur-xl z-50 pointer-events-none"
+            <div
+              style={{
+                left: "50%",
+                transform: `translateX(calc(-50% + ${tooltipShiftX}px))`,
+              }}
+              className="absolute bottom-full mb-2.5 z-50 pointer-events-none"
             >
-              <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-800">
-                <div className="flex items-center gap-2">
-                  <div className="h-6 w-6 rounded-lg bg-slate-900 border border-slate-800 p-1 flex items-center justify-center">
-                    <img
-                      src={technology.icon}
-                      alt={technology.name}
-                      className="h-full w-full object-contain"
-                    />
+              <m.div
+                role="tooltip"
+                initial={{ opacity: 0, y: 6, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 6, scale: 0.95 }}
+                transition={{ duration: 0.15 }}
+                className="relative w-56 sm:w-64 rounded-2xl border border-amber-400/40 bg-slate-950/95 p-3 shadow-2xl backdrop-blur-xl"
+              >
+                <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-800">
+                  <div className="flex items-center gap-2">
+                    <div className="h-6 w-6 rounded-lg bg-slate-900 border border-slate-800 p-1 flex items-center justify-center">
+                      <img
+                        src={technology.icon}
+                        alt={technology.name}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <span className="font-bold text-xs sm:text-sm text-white">{technology.name}</span>
                   </div>
-                  <span className="font-bold text-xs sm:text-sm text-white">{technology.name}</span>
+                  {technology.level && (
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-amber-400/30 bg-amber-500/10 text-amber-300">
+                      {technology.level}
+                    </span>
+                  )}
                 </div>
-                {technology.level && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-amber-400/30 bg-amber-500/10 text-amber-300">
-                    {technology.level}
-                  </span>
-                )}
-              </div>
 
-              <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed font-light">
-                {technology.description}
-              </p>
+                <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed font-light">
+                  {technology.description}
+                </p>
 
-              {/* Downward pointing golden arrow */}
-              <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-x-4 border-x-transparent border-t-4 border-t-amber-400/50" />
-            </m.div>
+                {/* Downward pointing golden arrow */}
+                <div
+                  style={{ left: `calc(50% - ${tooltipShiftX}px)` }}
+                  className="absolute top-full -translate-x-1/2 w-0 h-0 border-x-4 border-x-transparent border-t-4 border-t-amber-400/50"
+                />
+              </m.div>
+            </div>
           )}
         </AnimatePresence>
 
-        {/* Unified View Port inside single WebGL Canvas (1 context total, zero scroll jitter) */}
+        {/* Slot target measured relative to containerRef (0 layout thrash on scroll) */}
         <div
+          ref={setSlotRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
           className={
             isMobile
               ? "h-20 w-20 flex items-center justify-center cursor-pointer"
               : "h-28 w-28 flex items-center justify-center cursor-grab active:cursor-grabbing"
           }
-        >
-          <View className="h-full w-full">
-            <PerspectiveCamera makeDefault position={[0, 0, 8.8]} fov={45} />
-            {!isMobile && (
-              <OrbitControls
-                makeDefault
-                enablePan={false}
-                enableZoom={false}
-                minAzimuthAngle={-Math.PI / 3}
-                maxAzimuthAngle={Math.PI / 3}
-                minPolarAngle={Math.PI / 2.8}
-                maxPolarAngle={Math.PI / 1.6}
-                rotateSpeed={0.8}
-              />
-            )}
-            <Suspense fallback={null}>
-              <TechBallMesh imgUrl={technology.icon} seed={seed} reducedMotion={reducedMotion} />
-            </Suspense>
-          </View>
-        </div>
+        />
 
         <span className="mt-1 text-[11px] sm:text-xs font-mono text-slate-400 group-hover:text-amber-300 text-center transition-colors">
           {technology.name}
@@ -137,14 +211,45 @@ const TechnologyItem = memo(
 TechnologyItem.displayName = "TechnologyItem";
 
 const TechnologiesSection = () => {
-  const containerRef = useRef<HTMLDivElement>(null!);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const slotElsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const rectsRef = useRef<(ISlotRect | null)[]>(new Array(TECH_ICONS.length).fill(null));
+  const dragRef = useRef<IDragOffset[]>(
+    Array.from({ length: TECH_ICONS.length }, () => ({ rx: 0, ry: 0, dragging: false }))
+  );
+
   const [hoveredTech, setHoveredTech] = useState<TTechnology | null>(null);
   const [pinnedTech, setPinnedTech] = useState<TTechnology | null>(null);
   const isMobile = useMediaQuery("(max-width: 768px)");
-  const reducedMotion = useReducedMotion();
   const isVisible = usePageVisibility();
   const isInView = useIntersectionObserver(containerRef, true);
   const isConstrained = useMemo(() => isConstrainedDevice(), []);
+
+  const registerSlot = useCallback((index: number, el: HTMLDivElement | null) => {
+    slotElsRef.current[index] = el;
+  }, []);
+
+  const measureSlots = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const cRect = container.getBoundingClientRect();
+    if (cRect.width === 0 || cRect.height === 0) return;
+
+    for (let i = 0; i < TECH_ICONS.length; i++) {
+      const el = slotElsRef.current[i];
+      if (!el) {
+        rectsRef.current[i] = null;
+        continue;
+      }
+      const sRect = el.getBoundingClientRect();
+      rectsRef.current[i] = {
+        left: sRect.left - cRect.left,
+        bottom: cRect.bottom - sRect.bottom,
+        width: sRect.width,
+        height: sRect.height,
+      };
+    }
+  }, []);
 
   useEffect(() => {
     technologies.forEach((t) => {
@@ -155,6 +260,24 @@ const TechnologiesSection = () => {
       }
     });
   }, []);
+
+  useEffect(() => {
+    measureSlots();
+    const container = containerRef.current;
+    const ro =
+      typeof ResizeObserver !== "undefined" && container
+        ? new ResizeObserver(() => measureSlots())
+        : null;
+    if (ro && container) ro.observe(container);
+
+    window.addEventListener("resize", measureSlots, { passive: true });
+    document.fonts?.ready.then(measureSlots).catch(() => {});
+
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", measureSlots);
+    };
+  }, [measureSlots, isMobile]);
 
   useEffect(() => {
     if (!pinnedTech) return;
@@ -177,29 +300,35 @@ const TechnologiesSection = () => {
     setHoveredTech(null);
   }, []);
 
+  // Precompute flat global indices across clusters
+  const clusterRows = useMemo(() => {
+    let runningIndex = 0;
+    return techClusters.map((cluster) => ({
+      clusterTitle: cluster.clusterTitle,
+      items: cluster.items.map((tech) => ({
+        tech,
+        globalIndex: runningIndex++,
+      })),
+    }));
+  }, []);
+
   return (
     <section id="tech" className={`${styles.padding} relative z-0 mx-auto max-w-7xl`}>
       <span className="hash-span">&nbsp;</span>
 
       <div ref={containerRef} className="relative">
-        {/* Single unified WebGL Canvas scoped to this section (zero scroll jitter, 1 context total) */}
+        {/* Single unified WebGL Canvas scoped to this section (zero scroll lag, 1 context total) */}
         <div className="pointer-events-none absolute inset-0 z-0">
           <WebGLErrorBoundary>
-            <Canvas
-              eventSource={containerRef}
-              frameloop={isInView && isVisible ? "always" : "never"}
-              dpr={isConstrained ? [1, 1] : isMobile ? [1, 1.25] : [1, 1.5]}
-              gl={{
-                preserveDrawingBuffer: false,
-                powerPreference: isConstrained ? "low-power" : "high-performance",
-                antialias: !isConstrained,
-                toneMapping: THREE.ACESFilmicToneMapping,
-                toneMappingExposure: 1.05,
-              }}
-            >
-              <View.Port />
-              <Preload all />
-            </Canvas>
+            <TechBallsCanvas
+              icons={TECH_ICONS}
+              rectsRef={rectsRef}
+              dragRef={dragRef}
+              isInView={isInView}
+              isVisible={isVisible}
+              isMobile={isMobile}
+              isConstrained={isConstrained}
+            />
           </WebGLErrorBoundary>
         </div>
 
@@ -212,7 +341,7 @@ const TechnologiesSection = () => {
 
           {/* Clumped Tech Clusters */}
           <div className="mt-8 sm:mt-10 flex flex-col gap-8 sm:gap-10">
-            {techClusters.map((cluster, cIndex) => (
+            {clusterRows.map((cluster) => (
               <div key={cluster.clusterTitle} className="flex flex-col gap-3 sm:gap-4">
                 {/* Symmetrical Centered Cluster Label */}
                 <div className="flex items-center justify-center gap-3">
@@ -225,20 +354,19 @@ const TechnologiesSection = () => {
 
                 {/* Free-Floating 3D Gold Balls */}
                 <div className="flex flex-row flex-wrap items-center justify-center gap-5 sm:gap-10 py-1 sm:py-2">
-                  {cluster.items.map((technology, index) => {
+                  {cluster.items.map(({ tech, globalIndex }) => {
                     const isActive =
-                      hoveredTech?.name === technology.name ||
-                      pinnedTech?.name === technology.name;
-                    const seed = cIndex * 4 + index;
+                      hoveredTech?.name === tech.name || pinnedTech?.name === tech.name;
 
                     return (
                       <TechnologyItem
-                        key={technology.name}
-                        technology={technology}
+                        key={tech.name}
+                        technology={tech}
+                        globalIndex={globalIndex}
                         isActive={isActive}
-                        seed={seed}
                         isMobile={isMobile}
-                        reducedMotion={reducedMotion}
+                        registerSlot={registerSlot}
+                        dragRef={dragRef}
                         onTogglePin={handleTogglePin}
                         onHover={handleHover}
                         onUnhover={handleUnhover}

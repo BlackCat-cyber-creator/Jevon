@@ -1,4 +1,4 @@
-import { Suspense, memo, useEffect, useMemo, useRef } from "react";
+import { Suspense, memo, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   ContactShadows,
@@ -10,47 +10,47 @@ import {
 } from "@react-three/drei";
 import * as THREE from "three";
 
-import CanvasLoader from "../layout/CanvasLoader";
+import { CanvasLoadingOverlay } from "../layout/CanvasLoader";
 import WebGLErrorBoundary from "./WebGLErrorBoundary";
 import { useIntersectionObserver } from "../../hooks/useIntersectionObserver";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { usePageVisibility } from "../../hooks/usePageVisibility";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { getModelPath, isConstrainedDevice } from "../../utils/deviceTier";
-import { preloadModel, useOptimizedGLTF } from "../../utils/modelLoader";
+import {
+  preloadModel,
+  setModelProgress,
+  useModelProgress,
+  useOptimizedGLTF,
+} from "../../utils/modelLoader";
 
 interface IPirateMapProps {
   isMobile: boolean;
   isConstrained: boolean;
-  reducedMotion: boolean;
   mapUrl: string;
+  onLoaded: () => void;
 }
 
-const PirateMap: React.FC<IPirateMapProps> = ({
-  isMobile,
-  isConstrained,
-  reducedMotion,
-  mapUrl,
-}) => {
+const PirateMap: React.FC<IPirateMapProps> = ({ isMobile, isConstrained, mapUrl, onLoaded }) => {
   const { scene } = useOptimizedGLTF(mapUrl);
   const { gl } = useThree();
   const ref = useRef<THREE.Group>(null);
+  const useLightMobile = isMobile || isConstrained;
 
   const clonedScene = useMemo(() => {
     const clone = scene.clone(true);
-    const maxAniso = Math.min(gl.capabilities.getMaxAnisotropy(), isConstrained ? 2 : 8);
+    const maxAniso = Math.min(gl.capabilities.getMaxAnisotropy(), useLightMobile ? 2 : 8);
 
     clone.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
-        mesh.castShadow = !isConstrained;
-        mesh.receiveShadow = !isConstrained;
+        mesh.castShadow = !useLightMobile;
+        mesh.receiveShadow = !useLightMobile;
 
         if (mesh.material) {
           const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
           const clonedMats = mats.map((raw) => {
             const mat = raw.clone() as THREE.MeshStandardMaterial;
-            mat.envMapIntensity = isConstrained ? 0.8 : 1.15;
+            mat.envMapIntensity = useLightMobile ? 0.95 : 1.15;
             if (mat.map) {
               mat.map.anisotropy = maxAniso;
               mat.map.needsUpdate = true;
@@ -64,7 +64,12 @@ const PirateMap: React.FC<IPirateMapProps> = ({
     });
 
     return clone;
-  }, [scene, gl, isConstrained]);
+  }, [scene, gl, useLightMobile]);
+
+  useEffect(() => {
+    setModelProgress(mapUrl, 100);
+    onLoaded();
+  }, [mapUrl, onLoaded, clonedScene]);
 
   useEffect(() => {
     return () => {
@@ -79,7 +84,7 @@ const PirateMap: React.FC<IPirateMapProps> = ({
   }, [clonedScene]);
 
   useFrame((_state, delta) => {
-    if (ref.current && !reducedMotion) {
+    if (ref.current) {
       ref.current.rotation.y += Math.min(delta, 0.05) * 0.35;
     }
   });
@@ -87,7 +92,7 @@ const PirateMap: React.FC<IPirateMapProps> = ({
   return (
     <group>
       {/* Procedural Studio HDRI Environment (zero external CDN fetch) */}
-      <Environment resolution={isConstrained ? 64 : 256}>
+      <Environment resolution={useLightMobile ? 64 : 128}>
         <group rotation={[-Math.PI / 3, 0, 1]}>
           <Lightformer
             form="circle"
@@ -122,8 +127,8 @@ const PirateMap: React.FC<IPirateMapProps> = ({
         position={[6, 10, 6]}
         intensity={2.5}
         color="#ffffff"
-        castShadow={!isConstrained}
-        shadow-mapSize={isMobile ? [512, 512] : [1024, 1024]}
+        castShadow={!useLightMobile}
+        shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0001}
       />
 
@@ -131,11 +136,7 @@ const PirateMap: React.FC<IPirateMapProps> = ({
       <directionalLight position={[-8, 6, -4]} intensity={1.3} color="#7dd3fc" />
       <pointLight position={[0, 3, 5]} intensity={1.8} color="#f59e0b" distance={18} />
 
-      <Float
-        speed={reducedMotion ? 0 : 1.5}
-        rotationIntensity={reducedMotion ? 0 : 0.12}
-        floatIntensity={reducedMotion ? 0 : 0.15}
-      >
+      <Float speed={1.5} rotationIntensity={0.12} floatIntensity={0.15}>
         <group ref={ref} position={[0, 0, 0]}>
           <primitive object={clonedScene} scale={isMobile ? 3.9 : 5.8} position-y={0} />
         </group>
@@ -145,7 +146,7 @@ const PirateMap: React.FC<IPirateMapProps> = ({
       {!isConstrained && (
         <ContactShadows
           frames={1}
-          resolution={256}
+          resolution={isMobile ? 128 : 256}
           position={[0, -1.3, 0]}
           opacity={0.55}
           scale={isMobile ? 5.2 : 7}
@@ -162,28 +163,32 @@ const MemoizedPirateMap = memo(PirateMap);
 
 const PirateMapCanvas: React.FC = () => {
   const isMobile = useMediaQuery("(max-width: 768px)");
-  const reducedMotion = useReducedMotion();
   const isVisible = usePageVisibility();
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useIntersectionObserver(containerRef, false);
+  const isInView = useIntersectionObserver(containerRef, true);
   const isConstrained = useMemo(() => isConstrainedDevice(), []);
   const mapUrl = useMemo(() => getModelPath("map", isConstrained), [isConstrained]);
+  const progress = useModelProgress(mapUrl);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     preloadModel(mapUrl);
   }, [mapUrl]);
 
+  const useLightMobile = isMobile || isConstrained;
+
   return (
     <div ref={containerRef} className="relative h-full w-full">
+      <CanvasLoadingOverlay progress={progress} visible={!loaded} label="Unrolling Map" />
       <WebGLErrorBoundary fallbackLabel="3D Pirate Map requires WebGL">
         <Canvas
-          shadows={!isConstrained}
+          shadows={!useLightMobile}
           frameloop={isInView && isVisible ? "always" : "never"}
-          dpr={isConstrained ? [1, 1] : isMobile ? [1, 1.5] : [1, 2]}
+          dpr={isConstrained ? [1, 1] : isMobile ? [1, 1.25] : [1, 1.5]}
           gl={{
             preserveDrawingBuffer: false,
-            antialias: !isConstrained,
-            powerPreference: isConstrained ? "low-power" : "high-performance",
+            antialias: !useLightMobile,
+            powerPreference: useLightMobile ? "low-power" : "high-performance",
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.05,
           }}
@@ -194,7 +199,7 @@ const PirateMapCanvas: React.FC = () => {
             position: isMobile ? [-1.8, 1.8, 6.2] : [-2.5, 1.8, 5.8],
           }}
         >
-          <Suspense fallback={<CanvasLoader />}>
+          <Suspense fallback={null}>
             {!isMobile && (
               <OrbitControls
                 enablePan={false}
@@ -208,8 +213,8 @@ const PirateMapCanvas: React.FC = () => {
             <MemoizedPirateMap
               isMobile={isMobile}
               isConstrained={isConstrained}
-              reducedMotion={reducedMotion}
               mapUrl={mapUrl}
+              onLoaded={() => setLoaded(true)}
             />
             <Preload all />
           </Suspense>

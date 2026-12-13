@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from "react";
-import { MotionConfig, LazyMotion, domAnimation } from "framer-motion";
+import { LazyMotion, domAnimation } from "framer-motion";
 import { Anchor } from "lucide-react";
 
 import Navbar from "./components/layout/Navbar";
@@ -23,9 +23,8 @@ const App = () => {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <LazyMotion features={domAnimation} strict>
-        <div className="bg-slate-950 text-slate-100 relative z-0 selection:bg-amber-500 selection:text-slate-950 min-h-screen">
+    <LazyMotion features={domAnimation} strict>
+      <div className="bg-slate-950 text-slate-100 relative z-0 selection:bg-amber-500 selection:text-slate-950 min-h-screen">
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-amber-500 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-slate-950"
@@ -109,7 +108,6 @@ const App = () => {
           </footer>
         </div>
       </LazyMotion>
-    </MotionConfig>
   );
 };
 

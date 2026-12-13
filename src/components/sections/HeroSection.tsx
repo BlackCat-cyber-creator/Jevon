@@ -3,27 +3,21 @@ import { ArrowDown, ChevronRight } from "lucide-react";
 
 import { config } from "../../constants/config";
 import { styles } from "../../constants/styles";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { CanvasLoadingOverlay } from "../layout/CanvasLoader";
 
 const ShipInBottleCanvas = lazy(() => import("../canvas/ShipInBottleCanvas"));
 
 const HeroSection = () => {
-  const reducedMotion = useReducedMotion();
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Pause video when scrolled out of view or when reduced motion is preferred
+  // Pause video when scrolled out of view to save GPU/CPU video decoder cycles
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-
-    if (reducedMotion) {
-      video.pause();
-      return;
-    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -41,12 +35,10 @@ const HeroSection = () => {
     }
 
     return () => observer.disconnect();
-  }, [reducedMotion]);
+  }, []);
 
-  // Typewriter rotation (static first title under prefers-reduced-motion)
+  // Typewriter rotation
   useEffect(() => {
-    if (reducedMotion) return;
-
     const titles = config.hero.titles;
     const currentTitle = titles[currentTitleIndex];
     let timeout: ReturnType<typeof setTimeout>;
@@ -69,9 +61,7 @@ const HeroSection = () => {
     }
 
     return () => clearTimeout(timeout);
-  }, [displayedText, isDeleting, currentTitleIndex, reducedMotion]);
-
-  const activeTitle = reducedMotion ? config.hero.titles[0] : displayedText;
+  }, [displayedText, isDeleting, currentTitleIndex]);
 
   return (
     <section
@@ -88,7 +78,7 @@ const HeroSection = () => {
           src="/herobg.webm"
           poster="/herobg-poster.webp"
           preload="metadata"
-          autoPlay={!reducedMotion}
+          autoPlay
           loop
           muted
           playsInline
@@ -121,10 +111,8 @@ const HeroSection = () => {
           {/* Typewriter subtitle */}
           <div className="flex items-center gap-2 text-xl sm:text-2xl lg:text-3xl font-semibold text-cyan-300 min-h-[40px] mt-3">
             <ChevronRight size={22} className="text-amber-400 flex-shrink-0" />
-            <span className="font-mono">{activeTitle}</span>
-            {!reducedMotion && (
-              <span className="inline-block w-[2px] h-6 bg-cyan-400 animate-pulse ml-0.5" />
-            )}
+            <span className="font-mono">{displayedText}</span>
+            <span className="inline-block w-[2px] h-6 bg-cyan-400 animate-pulse ml-0.5" />
           </div>
 
           {/* Tagline */}
@@ -136,7 +124,9 @@ const HeroSection = () => {
 
       {/* Full-screen 3D Ship in Bottle Canvas */}
       <div className="absolute inset-0 pointer-events-none md:pointer-events-auto z-10">
-        <Suspense fallback={null}>
+        <Suspense
+          fallback={<CanvasLoadingOverlay progress={0} label="Loading Vessel" className="md:pl-[38%]" />}
+        >
           <ShipInBottleCanvas />
         </Suspense>
       </div>

@@ -86,12 +86,14 @@ const Contact = () => {
               <p className="text-[10px] font-mono uppercase tracking-widest text-slate-500">
                 // Primary Dispatch Channel
               </p>
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3">
-                <Mail size={16} className="text-amber-400 flex-shrink-0" />
-                <span className="flex-1 min-w-0 text-sm font-mono text-slate-200 truncate">
-                  {config.html.email}
-                </span>
-                <div className="flex items-center gap-2 flex-shrink-0">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <Mail size={16} className="text-amber-400 flex-shrink-0" />
+                  <span className="text-xs sm:text-sm font-mono text-slate-200 truncate">
+                    {config.html.email}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-auto">
                   <button
                     type="button"
                     onClick={handleCopyEmail}
