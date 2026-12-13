@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 
 import { projects } from "../../constants";
@@ -10,7 +10,6 @@ import type { TProject } from "../../types";
 import { GithubIcon } from "../atoms/Icons";
 import ProjectModal from "../modals/ProjectModal";
 
-// Compact Project Card
 const ProjectCard: React.FC<{
   project: TProject;
   onOpen: () => void;
@@ -18,14 +17,18 @@ const ProjectCard: React.FC<{
   const { name, description, tags, image, websiteLink, githubLink } = project;
 
   return (
-    <motion.div
-      layout
+    <div
       className="group relative flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden backdrop-blur-xl transition-all duration-300 hover:border-amber-400/30 hover:shadow-gold-glow cursor-pointer"
       onClick={onOpen}
       role="button"
       tabIndex={0}
       aria-label={`View details for ${name}`}
-      onKeyDown={(e) => e.key === "Enter" && onOpen()}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
     >
       <div>
         {/* Compact image container */}
@@ -33,6 +36,8 @@ const ProjectCard: React.FC<{
           <img
             src={image}
             alt={name}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent" />
@@ -40,18 +45,26 @@ const ProjectCard: React.FC<{
           {/* Quick action links on hover */}
           <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
             {githubLink && (
-              <a href={githubLink} target="_blank" rel="noreferrer"
-                aria-label="Source code"
+              <a
+                href={githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name} source code`}
                 onClick={(e) => e.stopPropagation()}
-                className="flex h-7 w-7 items-center justify-center rounded-md border border-slate-700 bg-slate-900/90 text-slate-300 hover:border-slate-400 hover:text-white transition-all">
+                className="flex h-7 w-7 items-center justify-center rounded-md border border-slate-700 bg-slate-900/90 text-slate-300 hover:border-slate-400 hover:text-white transition-all"
+              >
                 <GithubIcon size={12} />
               </a>
             )}
             {websiteLink && (
-              <a href={websiteLink} target="_blank" rel="noreferrer"
-                aria-label="Live demo"
+              <a
+                href={websiteLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name} live demo`}
                 onClick={(e) => e.stopPropagation()}
-                className="flex items-center gap-1 rounded-md bg-amber-500 hover:bg-amber-400 px-2.5 py-1 text-[11px] font-semibold text-slate-950 transition-all">
+                className="flex items-center gap-1 rounded-md bg-amber-500 hover:bg-amber-400 px-2.5 py-1 text-[11px] font-semibold text-slate-950 transition-all"
+              >
                 <span>Live</span>
                 <ExternalLink size={10} />
               </a>
@@ -86,7 +99,7 @@ const ProjectCard: React.FC<{
           Details →
         </span>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -95,13 +108,10 @@ const ProjectsSection = () => {
 
   return (
     <>
-      <section
-        id="work"
-        className={`${styles.padding} relative z-0 mx-auto max-w-7xl`}
-      >
+      <section id="work" className={`${styles.padding} relative z-0 mx-auto max-w-7xl`}>
         <span className="hash-span">&nbsp;</span>
 
-        <Header useMotion={true} {...config.sections.works} />
+        <Header useMotion={false} {...config.sections.works} />
         <p className="text-slate-300/80 mt-2 max-w-2xl text-sm leading-relaxed font-light">
           {config.sections.works.content}
         </p>
@@ -118,13 +128,16 @@ const ProjectsSection = () => {
         </div>
       </section>
 
-      {/* Modal portal */}
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-      )}
+      {/* Modal portal with proper AnimatePresence exit animations */}
+      <AnimatePresence>
+        {selectedProject && (
+          <ProjectModal
+            key={selectedProject.name}
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 };

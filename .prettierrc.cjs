@@ -2,7 +2,7 @@ module.exports = {
   $schema: "http://json.schemastore.org/prettierrc",
   arrowParens: "avoid",
   bracketSpacing: true,
-  jsxBracketSameLine: false,
+  bracketSameLine: false,
   jsxSingleQuote: false,
   printWidth: 100,
   proseWrap: "always",

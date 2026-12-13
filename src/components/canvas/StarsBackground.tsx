@@ -1,10 +1,14 @@
-import { useState, useRef, Suspense, useEffect } from "react";
-import { useIntersectionObserver } from "../../hooks/useIntersectionObserver";
+import { Suspense, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Points, PointMaterial, Preload } from "@react-three/drei";
+import { PointMaterial, Points, Preload } from "@react-three/drei";
 import * as THREE from "three";
 
-// High-performance sphere point generator without external dependencies
+import WebGLErrorBoundary from "./WebGLErrorBoundary";
+import { useIntersectionObserver } from "../../hooks/useIntersectionObserver";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { usePageVisibility } from "../../hooks/usePageVisibility";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
+
 function generateSpherePoints(count: number, radius: number): Float32Array {
   const points = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
@@ -21,27 +25,33 @@ function generateSpherePoints(count: number, radius: number): Float32Array {
   return points;
 }
 
-const StarsBackground = ({ isMobile, ...props }: { isMobile: boolean }) => {
-  const ref = useRef<THREE.Points>(null!);
+const StarsBackground = ({
+  isMobile,
+  reducedMotion,
+}: {
+  isMobile: boolean;
+  reducedMotion: boolean;
+}) => {
+  const ref = useRef<THREE.Points>(null);
   const [sphere] = useState<Float32Array>(() =>
     generateSpherePoints(isMobile ? 500 : 900, 1.4)
   );
 
   useFrame((_state, delta) => {
-    if (ref.current) {
-      ref.current.rotation.x -= delta / 20;
-      ref.current.rotation.y -= delta / 25;
-    }
+    if (!ref.current || reducedMotion) return;
+    const dt = Math.min(delta, 0.05);
+    ref.current.rotation.x -= dt / 20;
+    ref.current.rotation.y -= dt / 25;
   });
 
   return (
     <group rotation={[0, 0, Math.PI / 4]}>
-      <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
+      <Points ref={ref} positions={sphere} stride={3} frustumCulled>
         <PointMaterial
           transparent
           color="#38bdf8"
           size={isMobile ? 0.0025 : 0.002}
-          sizeAttenuation={true}
+          sizeAttenuation
           depthWrite={false}
           blending={THREE.AdditiveBlending}
         />
@@ -51,36 +61,27 @@ const StarsBackground = ({ isMobile, ...props }: { isMobile: boolean }) => {
 };
 
 const StarsBackgroundCanvas = () => {
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useMediaQuery("(max-width: 768px)");
+  const reducedMotion = useReducedMotion();
+  const isVisible = usePageVisibility();
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useIntersectionObserver(containerRef, true);
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 768px)");
-    setIsMobile(mediaQuery.matches);
-
-    const handleMediaQueryChange = (event: MediaQueryListEvent) => {
-      setIsMobile(event.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleMediaQueryChange);
-    return () => mediaQuery.removeEventListener("change", handleMediaQueryChange);
-  }, []);
-
   return (
     <div ref={containerRef} className="absolute inset-0 z-[-1] h-full w-full pointer-events-none">
-      {isInView && (
+      <WebGLErrorBoundary>
         <Canvas
           camera={{ position: [0, 0, 1] }}
           dpr={[1, 1]}
+          frameloop={isInView && isVisible && !reducedMotion ? "always" : "never"}
           gl={{ preserveDrawingBuffer: false, antialias: false, powerPreference: "low-power" }}
         >
           <Suspense fallback={null}>
-            <StarsBackground isMobile={isMobile} />
+            <StarsBackground isMobile={isMobile} reducedMotion={reducedMotion} />
           </Suspense>
           <Preload all />
         </Canvas>
-      )}
+      </WebGLErrorBoundary>
     </div>
   );
 };

@@ -1,25 +1,16 @@
 import { Html, useProgress } from "@react-three/drei";
-import { useState, useEffect } from "react";
 
 const CanvasLoader = () => {
   const { progress } = useProgress();
-  const [displayedProgress, setDisplayedProgress] = useState(0);
-
-  useEffect(() => {
-    if (progress > displayedProgress) {
-      setDisplayedProgress(progress);
-    }
-  }, [progress, displayedProgress]);
 
   return (
-    <Html>
-      <span className="canvas-load">
-        <p
-          className="text-f1f1f1 mt-10 text-sm font-extrabold"
-        >
-          {displayedProgress.toFixed(2)}%
+    <Html center>
+      <div className="flex flex-col items-center justify-center">
+        <span className="canvas-loader" aria-hidden="true" />
+        <p className="mt-10 text-sm font-extrabold font-mono text-amber-300">
+          {progress.toFixed(0)}%
         </p>
-      </span>
+      </div>
     </Html>
   );
 };

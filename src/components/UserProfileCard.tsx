@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useCallback, useMemo } from "react";
+import { config } from "../constants/config";
 import "./ProfileCard.css";
 
 interface UserProfileCardProps {
@@ -19,28 +20,26 @@ interface UserProfileCardProps {
   showUserInfo?: boolean;
 }
 
-// Define an interface for custom CSS properties
 interface CustomCSSProperties extends React.CSSProperties {
-  '--pointer-x'?: string;
-  '--pointer-y'?: string;
-  '--background-x'?: string;
-  '--background-y'?: string;
-  '--pointer-from-center'?: string;
-  '--pointer-from-top'?: string;
-  '--pointer-from-left'?: string;
-  '--rotate-x'?: string;
-  '--rotate-y'?: string;
-  '--icon'?: string;
-  '--grain'?: string;
-  '--behind-gradient'?: string;
-  '--inner-gradient'?: string;
+  "--pointer-x"?: string;
+  "--pointer-y"?: string;
+  "--background-x"?: string;
+  "--background-y"?: string;
+  "--pointer-from-center"?: string;
+  "--pointer-from-top"?: string;
+  "--pointer-from-left"?: string;
+  "--rotate-x"?: string;
+  "--rotate-y"?: string;
+  "--icon"?: string;
+  "--grain"?: string;
+  "--behind-gradient"?: string;
+  "--inner-gradient"?: string;
 }
 
 const DEFAULT_BEHIND_GRADIENT =
   "radial-gradient(farthest-side circle at var(--pointer-x) var(--pointer-y),hsla(266,100%,90%,var(--card-opacity)) 4%,hsla(266,50%,80%,calc(var(--card-opacity)*0.75)) 10%,hsla(266,25%,70%,calc(var(--card-opacity)*0.5)) 50%,hsla(266,0%,60%,0) 100%),radial-gradient(35% 52% at 55% 20%,#00ffaac4 0%,#073aff00 100%),radial-gradient(100% 100% at 50% 50%,#00c1ffff 1%,#073aff00 76%),conic-gradient(from 124deg at 50% 50%,#c137ffff 0%,#07c6ffff 40%,#07c6ffff 60%,#c137ffff 100%)";
 
-const DEFAULT_INNER_GRADIENT =
-  "linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%)";
+const DEFAULT_INNER_GRADIENT = "linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%)";
 
 const ANIMATION_CONFIG = {
   SMOOTH_DURATION: 600,
@@ -49,11 +48,10 @@ const ANIMATION_CONFIG = {
   INITIAL_Y_OFFSET: 60,
 };
 
-const clamp = (value: number, min: number = 0, max: number = 100): number =>
+const clamp = (value: number, min = 0, max = 100): number =>
   Math.min(Math.max(value, min), max);
 
-const round = (value: number, precision: number = 3): number =>
-  parseFloat(value.toFixed(precision));
+const round = (value: number, precision = 3): number => parseFloat(value.toFixed(precision));
 
 const adjust = (
   value: number,
@@ -61,8 +59,7 @@ const adjust = (
   fromMax: number,
   toMin: number,
   toMax: number
-): number =>
-  round(toMin + ((toMax - toMin) * (value - fromMin)) / (fromMax - fromMin));
+): number => round(toMin + ((toMax - toMin) * (value - fromMin)) / (fromMax - fromMin));
 
 const easeInOutCubic = (x: number): number =>
   x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -87,9 +84,9 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
   const wrapRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLElement>(null);
 
-  const handleContactClick = () => {
-    window.open("https://www.instagram.com/jevon.n.shield/", "_blank");
-  };
+  const handleContactClick = useCallback(() => {
+    window.open(config.html.instagram, "_blank", "noopener,noreferrer");
+  }, []);
 
   const animationHandlers = useMemo(() => {
     if (!enableTilt) return null;
@@ -102,8 +99,8 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
       card: HTMLElement,
       wrap: HTMLElement
     ) => {
-      const width = card.clientWidth;
-      const height = card.clientHeight;
+      const width = card.clientWidth || 1;
+      const height = card.clientHeight || 1;
 
       const percentX = clamp((100 / width) * offsetX);
       const percentY = clamp((100 / height) * offsetY);
@@ -111,7 +108,7 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
       const centerX = percentX - 50;
       const centerY = percentY - 50;
 
-      const properties: { [key: string]: string } = {
+      const properties: Record<string, string> = {
         "--pointer-x": `${percentX}%`,
         "--pointer-y": `${percentY}%`,
         "--background-x": `${adjust(percentX, 0, 100, 35, 65)}%`,
@@ -176,12 +173,12 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
 
       if (!card || !wrap || !animationHandlers) return;
 
-      animationHandlers.updateCardTransform(
-        event.offsetX,
-        event.offsetY,
-        card,
-        wrap
-      );
+      const target = event.target as HTMLElement | null;
+      if (target && target.closest(".pc-user-info")) {
+        return;
+      }
+
+      animationHandlers.updateCardTransform(event.offsetX, event.offsetY, card, wrap);
     },
     [animationHandlers]
   );
@@ -225,13 +222,9 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
 
     if (!card || !wrap) return;
 
-    const pointerMoveHandler = handlePointerMove;
-    const pointerEnterHandler = handlePointerEnter;
-    const pointerLeaveHandler = handlePointerLeave;
-
-    card.addEventListener("pointerenter", pointerEnterHandler);
-    card.addEventListener("pointermove", pointerMoveHandler);
-    card.addEventListener("pointerleave", pointerLeaveHandler);
+    card.addEventListener("pointerenter", handlePointerEnter);
+    card.addEventListener("pointermove", handlePointerMove);
+    card.addEventListener("pointerleave", handlePointerLeave);
 
     const initialX = wrap.clientWidth - ANIMATION_CONFIG.INITIAL_X_OFFSET;
     const initialY = ANIMATION_CONFIG.INITIAL_Y_OFFSET;
@@ -246,22 +239,15 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
     );
 
     return () => {
-      card.removeEventListener("pointerenter", pointerEnterHandler);
-      card.removeEventListener("pointermove", pointerMoveHandler);
-      card.removeEventListener("pointerleave", pointerLeaveHandler);
+      card.removeEventListener("pointerenter", handlePointerEnter);
+      card.removeEventListener("pointermove", handlePointerMove);
+      card.removeEventListener("pointerleave", handlePointerLeave);
       animationHandlers.cancelAnimation();
     };
-  }, [
-    enableTilt,
-    animationHandlers,
-    handlePointerMove,
-    handlePointerEnter,
-    handlePointerLeave,
-  ]);
+  }, [enableTilt, animationHandlers, handlePointerMove, handlePointerEnter, handlePointerLeave]);
 
   const cardStyle: CustomCSSProperties = useMemo(
-    () =>
-    ({
+    () => ({
       "--icon": iconUrl ? `url(${iconUrl})` : "none",
       "--grain": grainUrl ? `url(${grainUrl})` : "none",
       "--behind-gradient": showBehindGradient
@@ -273,11 +259,7 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
   );
 
   return (
-    <div
-      ref={wrapRef}
-      className={`pc-card-wrapper ${className}`.trim()}
-      style={cardStyle}
-    >
+    <div ref={wrapRef} className={`pc-card-wrapper ${className}`.trim()} style={cardStyle}>
       <section ref={cardRef} className="pc-card">
         <div className="pc-inside">
           <div className="pc-shine" />
@@ -288,6 +270,7 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
               src={avatarUrl || ""}
               alt={`${name || "User"} avatar`}
               loading="lazy"
+              decoding="async"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
                 target.style.display = "none";
@@ -301,6 +284,7 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
                       src={miniAvatarUrl || avatarUrl || ""}
                       alt={`${name || "User"} mini avatar`}
                       loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
                         target.style.opacity = "0.5";
@@ -314,12 +298,11 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
                   </div>
                 </div>
                 <button
-                                    className="pc-contact-btn"
-                                    onClick={handleContactClick}
-                                    style={{ pointerEvents: "auto" }}
-                                    type="button"
-                                    aria-label={`Contact ${name || "user"}`}
-                  
+                  className="pc-contact-btn"
+                  onClick={handleContactClick}
+                  style={{ pointerEvents: "auto" }}
+                  type="button"
+                  aria-label={`Contact ${name || "user"}`}
                 >
                   {contactText}
                 </button>
@@ -340,4 +323,4 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
 
 const UserProfileCard = React.memo(UserProfileCardComponent);
 
-export default UserProfileCard; 
+export default UserProfileCard;

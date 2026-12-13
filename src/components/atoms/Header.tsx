@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Compass, Cpu, Gem, Send, Sparkles } from "lucide-react";
 
 import { styles } from "../../constants/styles";
@@ -32,9 +32,8 @@ const getSectionIcon = (subtitle: string) => {
 export const Header: React.FC<IHeader> = ({ useMotion, p, h2, icon }) => {
   const renderedIcon = icon || getSectionIcon(p);
 
-  const Content = () => (
+  const inner = (
     <div className="flex flex-col items-start gap-1">
-      {/* Refined Section Badge */}
       {p && (
         <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1 text-xs font-mono font-semibold text-amber-300 backdrop-blur-md">
           {renderedIcon}
@@ -42,18 +41,11 @@ export const Header: React.FC<IHeader> = ({ useMotion, p, h2, icon }) => {
         </div>
       )}
 
-      {/* Head text with pirata font and gold gradient */}
       <h2 className={`${styles.sectionHeadText} font-pirata tracking-wide gold-gradient-text mt-2`}>
         {h2}
       </h2>
     </div>
   );
 
-  return useMotion === true ? (
-    <motion.div variants={textVariant()}>
-      <Content />
-    </motion.div>
-  ) : (
-    <Content />
-  );
+  return useMotion ? <m.div variants={textVariant()}>{inner}</m.div> : inner;
 };

@@ -1,24 +1,26 @@
-import { useEffect, useState, RefObject } from "react";
+import { useEffect, useState, type RefObject } from "react";
 
 export function useIntersectionObserver(
-  ref: RefObject<Element>,
-  initialState: boolean = false,
-  options: IntersectionObserverInit = { threshold: 0.05 }
-) {
+  ref: RefObject<Element | null>,
+  initialState = false,
+  threshold = 0.05
+): boolean {
   const [isIntersecting, setIsIntersecting] = useState(initialState);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsIntersecting(entry.isIntersecting);
-    }, options);
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsIntersecting(entry.isIntersecting);
+      },
+      { threshold }
+    );
 
+    observer.observe(el);
     return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ref, options.threshold, options.root, options.rootMargin]);
+  }, [ref, threshold]);
 
   return isIntersecting;
 }

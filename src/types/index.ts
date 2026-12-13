@@ -1,24 +1,5 @@
-// Centralized type contracts — zero `any` types
-// All types are strict and used across the application
-
-export type TCommonProps = {
-  title?: string;
-  name?: string;
-  icon?: string;
-};
-
-export type TExperience = {
-  companyName: string;
-  iconBg: string;
-  date: string;
-  points: string[];
-  icon?: string;
-  role?: string;
-  location?: string;
-  tags?: string[];
-} & Required<Pick<TCommonProps, "title">>;
-
 export type TProject = {
+  name: string;
   description: string;
   tags: {
     name: string;
@@ -27,23 +8,20 @@ export type TProject = {
   image: string;
   websiteLink?: string;
   githubLink?: string;
-  favicon?: string;
-  category?: "fullstack" | "ai" | "web" | "mobile";
   highlights?: string[];
-  featured?: boolean;
-} & Required<Pick<TCommonProps, "name">>;
+};
 
 export type TTechnology = {
   name: string;
   icon: string;
-  category?: "frontend" | "backend" | "database" | "devops" | "creative";
   level?: "Beginner" | "Intermediate" | "Advanced" | "Expert";
   description?: string;
 };
 
 export type TNavLink = {
   id: string;
-} & Required<Pick<TCommonProps, "title">>;
+  title: string;
+};
 
 export type TService = {
   title: string;
@@ -51,7 +29,6 @@ export type TService = {
   subtitle?: string;
   description?: string;
   skills?: string[];
-  accentColor?: string;
 };
 
 export type TMotion = {

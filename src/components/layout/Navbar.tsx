@@ -7,12 +7,14 @@ import { config } from "../../constants/config";
 import { GithubIcon, InstagramIcon } from "../atoms/Icons";
 
 const Navbar = () => {
-  const [active, setActive] = useState<string | null>("");
+  const [active, setActive] = useState<string>("");
   const [toggle, setToggle] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(() =>
+    typeof window !== "undefined" ? window.scrollY > 40 : false
+  );
 
   useEffect(() => {
-    let isScrolled = false;
+    let isScrolled = window.scrollY > 40;
 
     const handleScroll = () => {
       const shouldBeScrolled = window.scrollY > 40;
@@ -22,7 +24,7 @@ const Navbar = () => {
       }
     };
 
-    // IntersectionObserver for zero-cost section highlighting
+    const observed = new Set<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
         const intersectingEntry = entries.find((entry) => entry.isIntersecting);
@@ -35,15 +37,38 @@ const Navbar = () => {
       { rootMargin: "-25% 0px -50% 0px", threshold: 0.1 }
     );
 
-    const sections = document.querySelectorAll("section[id]");
-    sections.forEach((s) => observer.observe(s));
+    const observeSections = () => {
+      document.querySelectorAll("section[id]").forEach((section) => {
+        if (!observed.has(section)) {
+          observed.add(section);
+          observer.observe(section);
+        }
+      });
+    };
+
+    observeSections();
+
+    // Re-observe when lazy-loaded sections (e.g. #contact) mount into DOM
+    const mutationObserver = new MutationObserver(observeSections);
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
       observer.disconnect();
+      mutationObserver.disconnect();
     };
   }, []);
+
+  useEffect(() => {
+    if (!toggle) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setToggle(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [toggle]);
 
   return (
     <nav
@@ -56,8 +81,11 @@ const Navbar = () => {
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
         {/* Brand Logo */}
         <a
-          href="#"
-          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+          href="#hero"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           className="flex items-center gap-2.5 sm:gap-3 group max-w-[75%] sm:max-w-none"
           aria-label="Back to top"
         >
@@ -65,7 +93,7 @@ const Navbar = () => {
             <img src="/logo.webp" alt="Cap'n J logo" className="h-full w-full object-contain" />
           </div>
           <span className="font-pirata text-xl sm:text-2xl tracking-wide text-white group-hover:text-amber-300 transition-colors truncate">
-            Cap'n J's Treasure Map
+            Cap&apos;n J&apos;s Treasure Map
           </span>
         </a>
 
@@ -96,7 +124,7 @@ const Navbar = () => {
             <a
               href={config.html.github}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label="GitHub Profile"
               className="flex items-center justify-center h-9 w-9 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-amber-400/40 hover:text-amber-300 transition-all"
             >
@@ -106,7 +134,7 @@ const Navbar = () => {
             <a
               href={config.html.instagram}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label="Instagram Profile"
               className="flex items-center justify-center h-9 w-9 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-pink-500/40 hover:text-pink-400 transition-all"
             >
@@ -119,10 +147,10 @@ const Navbar = () => {
         <div className="flex md:hidden items-center gap-2">
           <button
             type="button"
-            onClick={() => setToggle(!toggle)}
+            onClick={() => setToggle((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={toggle}
-            className="p-2 rounded-xl border border-slate-800 bg-slate-900/90 text-white hover:border-amber-400/30 transition-colors"
+            className="relative z-50 p-2 rounded-xl border border-slate-800 bg-slate-900/90 text-white hover:border-amber-400/30 transition-colors"
           >
             {toggle ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -133,6 +161,7 @@ const Navbar = () => {
               <div
                 className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm"
                 onClick={() => setToggle(false)}
+                aria-hidden="true"
               />
               {/* Solid High-Contrast Mobile Drawer */}
               <div className="fixed inset-x-4 top-16 sm:top-20 z-50 rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl p-5 flex flex-col gap-3">
@@ -140,14 +169,13 @@ const Navbar = () => {
                   {navLinks.map((nav) => (
                     <li
                       key={nav.id}
-                      onClick={() => setToggle(false)}
-                      className={`rounded-xl px-4 py-3 text-sm font-medium transition-all cursor-pointer ${
+                      className={`rounded-xl px-4 py-3 text-sm font-medium transition-all ${
                         active === nav.id
                           ? "bg-amber-500/15 text-amber-300 font-semibold border border-amber-400/25"
                           : "text-slate-200 hover:bg-slate-800 hover:text-white"
                       }`}
                     >
-                      <a href={`#${nav.id}`} className="block">
+                      <a href={`#${nav.id}`} onClick={() => setToggle(false)} className="block">
                         {nav.title}
                       </a>
                     </li>
@@ -158,7 +186,7 @@ const Navbar = () => {
                   <a
                     href={config.html.github}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="text-amber-400 flex items-center gap-1.5 hover:text-amber-300 transition-colors"
                   >
                     <GithubIcon size={14} /> GitHub
@@ -166,7 +194,7 @@ const Navbar = () => {
                   <a
                     href={config.html.instagram}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="text-pink-400 flex items-center gap-1.5 hover:text-pink-300 transition-colors"
                   >
                     <InstagramIcon size={14} /> Instagram
