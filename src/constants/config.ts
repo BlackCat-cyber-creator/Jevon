@@ -1,7 +1,8 @@
 export const config = {
   html: {
-    title: "Cap'n J's Treasure Map",
+    title: "Jevon Naldo Yoshield (Cap'n J) | AI Agents, Full-Stack & 3D Web Architect",
     fullName: "Jevon Naldo Yoshield",
+    siteUrl: "https://jevon-one.vercel.app",
     email: "jevonyoshield@email.com",
     github: "https://github.com/BlackCat-cyber-creator",
     instagram: "https://www.instagram.com/jevon.n.shield/",
@@ -10,37 +11,38 @@ export const config = {
   hero: {
     name: "Jevon",
     titles: [
-      "Full-Stack Architect",
+      "AI Agent & Systems Architect",
+      "Full-Stack & LLM Engineer",
       "Creative 3D Web Developer",
-      "Systems & AI Engineer",
-      "High Seas Navigator",
+      "Autonomous Workflow Builder",
     ],
     tagline:
-      "Architecting resilient digital systems, crafting immersive 3D experiences, and conquering complex codebases across modern web frontiers.",
+      "Engineering autonomous AI agents, production LLM & MCP workflows, scalable full-stack platforms, and immersive 3D web experiences built for 2026 and beyond.",
   },
   sections: {
     about: {
       p: "A Seadog's Manifesto",
       h2: "The Voyage.",
       content:
-        "Specialized in architecting performant full-stack platforms, scalable microservices, and interactive 3D web experiences. Armed with TypeScript, React, Next.js, Node.js, and Three.js, I navigate modern cloud ecosystems to ship polished, enterprise-ready software.",
+        "Specialized in architecting autonomous AI agents, MCP & RAG pipelines, scalable full-stack platforms, and interactive 3D web experiences. Armed with TypeScript, Python, React, Next.js, Node.js, and Three.js, I build resilient AI-native systems ready for production.",
     },
     tech: {
       p: "Arsenal of the High Seas",
       h2: "Conquered Tech.",
-      content: "Interactive floating 3D tech orbs and toolsets leveraged in production environments.",
+      content:
+        "Interactive 3D golden orbs spanning 2026 AI agent orchestration, full-stack frameworks, 3D WebGL, and cloud infrastructure.",
     },
     works: {
       p: "Grand Heists & Booty",
       h2: "Featured Treasures.",
       content:
-        "Handcrafted web applications, AI medical assistants, and full-stack booking engines shipped to production.",
+        "Production-shipped AI diagnostic assistants, full-stack logistics engines, and modern web applications.",
     },
     contact: {
       p: "Dispatch A Carrier Pigeon",
       h2: "Captain's Quarters.",
       content:
-        "Ready to embark on a new digital expedition? Drop a line below or hail directly via socials.",
+        "Need an AI agent system, full-stack platform, or interactive 3D web build? Drop a line below or hail directly via socials.",
     },
   },
 };

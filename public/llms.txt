@@ -1,0 +1,22 @@
+# Jevon Naldo Yoshield (Cap'n J) — Portfolio
+
+> AI Agent & Systems Architect, Full-Stack & LLM Engineer, and Creative 3D Web Developer based in Indonesia (available worldwide remote).
+
+- **Website:** https://jevon-one.vercel.app/
+- **Email:** jevonyoshield@email.com
+- **GitHub:** https://github.com/BlackCat-cyber-creator
+- **Instagram:** https://www.instagram.com/jevon.n.shield/
+
+## Core Capabilities (2026)
+
+1. **AI Agents & LLM Systems:** Autonomous multi-agent orchestration, Model Context Protocol (MCP) servers, tool calling, LangGraph / CrewAI, RAG & hybrid vector search (pgvector), Gemini / OpenAI / Claude integrations, evals, and guardrails.
+2. **Frontend & 3D Web:** React 19, Next.js (App Router, SSR/RSC), TypeScript, Three.js / React Three Fiber, WebGL shaders, Meshopt glTF optimization, Tailwind CSS v4, Framer Motion.
+3. **Backend & Data Systems:** Python / FastAPI, Node.js, PostgreSQL / pgvector, Supabase, MongoDB, Redis, streaming SSE/WebSocket APIs.
+4. **Cloud, DevOps & Edge:** Docker, GitHub Actions CI/CD, Vercel, Cloudflare, Google Cloud Platform / Firebase, Linux, observability.
+
+## Featured Production Projects
+
+- **Pertamina Logistics & Fuel Engine:** Multi-role commercial fuel allocation and depot queueing platform (React, Firebase, Tailwind CSS, CloudAuth). URL: https://studio--studio-1002881994-2b7ff.us-central1.hosted.app/
+- **AIDOC Diagnostic Intelligence:** AI-powered conversational symptom assessment and risk triage client (React, AI/LLM, FastAPI, Tailwind CSS). URL: https://studio--aidoc-ze7io.us-central1.hosted.app/
+- **Job IT Career Discovery Engine:** Developer job discovery app with geolocation, salary brackets, and tech stack filters (React, REST API, SCSS, RapidAPI). URL: https://job-it-clone-chi.vercel.app/
+- **Trip Guide Global Voyager:** SSR travel discovery and route comparison platform (Next.js, Supabase, Vercel). URL: https://trip-guide-nu.vercel.app/

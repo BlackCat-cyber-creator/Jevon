@@ -129,14 +129,16 @@ const AboutSection = () => {
               <span className="float-left font-pirata text-4xl sm:text-5xl text-amber-400 leading-[0.8] mr-2 mt-1">
                 S
               </span>
-              pecialized in architecting performant full-stack platforms, scalable microservices,
-              and interactive 3D web experiences. Armed with{" "}
+              pecialized in architecting{" "}
+              <span className="text-amber-300 font-medium">autonomous AI agents</span>,{" "}
+              <span className="text-cyan-300 font-medium">MCP &amp; RAG pipelines</span>, scalable
+              full-stack platforms, and interactive 3D web experiences. Armed with{" "}
               <span className="text-cyan-300 font-medium">TypeScript</span>,{" "}
-              <span className="text-cyan-300 font-medium">React</span>,{" "}
-              <span className="text-cyan-300 font-medium">Next.js</span>,{" "}
+              <span className="text-cyan-300 font-medium">Python</span>,{" "}
+              <span className="text-cyan-300 font-medium">React / Next.js</span>,{" "}
               <span className="text-cyan-300 font-medium">Node.js</span>, and{" "}
-              <span className="text-amber-300 font-medium">Three.js</span>, I navigate modern cloud
-              ecosystems to ship polished, enterprise-ready software.
+              <span className="text-amber-300 font-medium">Three.js</span>, I build resilient
+              AI-native software built for 2026 and beyond.
             </p>
           </m.div>
         </div>
