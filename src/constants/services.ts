@@ -4,8 +4,40 @@ import web from "../assets/web.webp";
 import mobile from "../assets/mobile.webp";
 import backend from "../assets/backend.webp";
 import creator from "../assets/creator.webp";
+import redteam from "../assets/redteam.webp";
+import blueteam from "../assets/blueteam.webp";
 
 const services: TService[] = [
+  {
+    title: "Red Team Operations",
+    icon: redteam,
+    subtitle: "Adversary Simulation & Exploitation",
+    description:
+      "Authorized adversary simulation that operates like a real threat actor: attack-surface recon, exploit chains, privilege escalation, lateral movement and AI/LLM red teaming — every finding proven with reproducible evidence, never guesswork.",
+    skills: [
+      "Recon & OSINT",
+      "Web / API Exploitation",
+      "Active Directory",
+      "C2 & Post-Exploitation",
+      "MITRE ATT&CK",
+      "LLM / Agent Red Teaming",
+    ],
+  },
+  {
+    title: "Blue Team Defense",
+    icon: blueteam,
+    subtitle: "Detection, Hardening & Response",
+    description:
+      "Defensive engineering that turns every red-team finding into durable detection: SIEM use cases, threat hunting, incident response, zero-trust hardening and supply-chain verification that holds under real pressure.",
+    skills: [
+      "SIEM & Detection Engineering",
+      "Threat Hunting & DFIR",
+      "Incident Response",
+      "Zero-Trust Hardening",
+      "Supply-Chain Security",
+      "Sigma / YARA · MITRE D3FEND",
+    ],
+  },
   {
     title: "AI Agents & LLM Systems",
     icon: creator,

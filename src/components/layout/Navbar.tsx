@@ -98,8 +98,8 @@ const Navbar = () => {
         </a>
 
         {/* Desktop Navigation & Social Links */}
-        <div className="hidden md:flex items-center gap-8">
-          <ul className="list-none flex flex-row gap-8">
+        <div className="hidden md:flex items-center gap-4 lg:gap-8">
+          <ul className="list-none flex flex-row gap-4 lg:gap-8">
             {navLinks.map((nav) => {
               const isActive = active === nav.id;
               return (
@@ -120,7 +120,7 @@ const Navbar = () => {
             })}
           </ul>
 
-          <div className="flex items-center gap-2.5">
+          <div className="hidden lg:flex items-center gap-2.5">
             <a
               href={config.html.github}
               target="_blank"

@@ -9,6 +9,10 @@ export type TProject = {
   websiteLink?: string;
   githubLink?: string;
   highlights?: string[];
+  /** Renders as the full-width flagship card above the grid. */
+  featured?: boolean;
+  /** Small uppercase label shown above the title on the flagship card. */
+  eyebrow?: string;
 };
 
 export type TTechnology = {

@@ -1,11 +1,19 @@
 import { Suspense, lazy, useState, useEffect, useRef } from "react";
-import { ArrowDown, ChevronRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronRight } from "lucide-react";
 
 import { config } from "../../constants/config";
 import { styles } from "../../constants/styles";
 import { CanvasLoadingOverlay } from "../layout/CanvasLoader";
 
 const ShipInBottleCanvas = lazy(() => import("../canvas/ShipInBottleCanvas"));
+
+const badgeStyles = [
+  "border-rose-400/30 bg-rose-500/10 text-rose-200",
+  "border-cyan-400/30 bg-cyan-500/10 text-cyan-200",
+  "border-amber-400/30 bg-amber-500/10 text-amber-200",
+];
+
+const badgeDots = ["bg-rose-400", "bg-cyan-400", "bg-amber-400"];
 
 const HeroSection = () => {
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
@@ -116,9 +124,42 @@ const HeroSection = () => {
           </div>
 
           {/* Tagline */}
-          <p className="text-slate-300/90 text-sm sm:text-base lg:text-lg leading-relaxed mt-4 font-light max-w-lg">
+          <p className="text-slate-300/90 text-sm sm:text-base lg:text-lg leading-relaxed mt-4 font-light max-w-xl">
             {config.hero.tagline}
           </p>
+
+          {/* Operator badges */}
+          <div className="mt-4 flex flex-wrap items-center gap-2 pointer-events-auto">
+            {config.hero.badges.map((badge, index) => (
+              <span
+                key={badge}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-wider backdrop-blur-md ${
+                  badgeStyles[index % badgeStyles.length]
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${badgeDots[index % badgeDots.length]}`}
+                />
+                {badge}
+              </span>
+            ))}
+          </div>
+
+          {/* Primary actions */}
+          <div className="mt-5 flex flex-wrap items-center gap-2.5 pointer-events-auto">
+            <a
+              href="#security"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-950 transition-all hover:bg-amber-400 hover:shadow-gold"
+            >
+              Enter the War Room <ArrowRight size={15} />
+            </a>
+            <a
+              href="#work"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-200 backdrop-blur-md transition-all hover:border-amber-400/50 hover:text-amber-300"
+            >
+              View Case Studies
+            </a>
+          </div>
         </div>
       </div>
 
@@ -131,8 +172,8 @@ const HeroSection = () => {
         </Suspense>
       </div>
 
-      {/* Scroll prompt */}
-      <div className="absolute bottom-8 w-full flex justify-center items-center z-20 pointer-events-none">
+      {/* Scroll prompt (hidden on short viewports so it never overlaps the hero actions) */}
+      <div className="absolute bottom-8 w-full flex justify-center items-center z-20 pointer-events-none [@media(max-height:720px)]:hidden">
         <a
           href="#about"
           className="pointer-events-auto flex flex-col items-center gap-1.5 text-xs text-slate-400 hover:text-amber-300 transition-colors group"

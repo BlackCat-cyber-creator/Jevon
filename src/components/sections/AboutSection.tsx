@@ -129,16 +129,20 @@ const AboutSection = () => {
               <span className="float-left font-pirata text-4xl sm:text-5xl text-amber-400 leading-[0.8] mr-2 mt-1">
                 S
               </span>
-              pecialized in architecting{" "}
+              pecialized in{" "}
+              <span className="text-rose-300 font-medium">red team operations</span> and{" "}
+              <span className="text-cyan-300 font-medium">blue team defense</span> — adversary
+              simulation, detection engineering and zero-trust hardening — alongside architecting{" "}
               <span className="text-amber-300 font-medium">autonomous AI agents</span>,{" "}
               <span className="text-cyan-300 font-medium">MCP &amp; RAG pipelines</span>, scalable
               full-stack platforms, and interactive 3D web experiences. Armed with{" "}
               <span className="text-cyan-300 font-medium">TypeScript</span>,{" "}
               <span className="text-cyan-300 font-medium">Python</span>,{" "}
               <span className="text-cyan-300 font-medium">React / Next.js</span>,{" "}
-              <span className="text-cyan-300 font-medium">Node.js</span>, and{" "}
+              <span className="text-cyan-300 font-medium">Node.js</span>,{" "}
+              <span className="text-amber-300 font-medium">MITRE ATT&amp;CK</span> and{" "}
               <span className="text-amber-300 font-medium">Three.js</span>, I build resilient
-              AI-native software built for 2026 and beyond.
+              AI-native systems and evidence-backed security operations built for 2026 and beyond.
             </p>
           </m.div>
         </div>
@@ -150,7 +154,7 @@ const AboutSection = () => {
         >
           <UserProfileCard
             name="Jevon"
-            title="Captain"
+            title="Red/Blue"
             handle="jevon.n.shield"
             status="Online"
             contactText="Contact"
@@ -175,7 +179,7 @@ const AboutSection = () => {
           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-amber-400/20" />
         </m.h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {services.map((service, index) => (
             <ServiceCard key={service.title} index={index} enableTilt={enableTilt} {...service} />
           ))}

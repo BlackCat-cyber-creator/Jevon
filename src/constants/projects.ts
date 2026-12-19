@@ -4,8 +4,32 @@ import aidoc from "../assets/aidoc.webp";
 import pertamina from "../assets/pertamina.webp";
 import jobit from "../assets/jobit.webp";
 import tripguide from "../assets/tripguide.webp";
+import redops from "../assets/redops.webp";
 
 export const projects: TProject[] = [
+  {
+    name: "Aegis Range — Red/Blue Operations Lab",
+    eyebrow: "Flagship · Security Engineering",
+    featured: true,
+    description:
+      "An LLM-augmented adversary-simulation and defensive-engineering range built on the open-source ARTEX engine (credited upstream). I deployed it from pinned source inside a zero-trust operator wrapper: isolated workers, egress allowlist, recording proxy, human approval gates, budget/noise governors and evidence-bound findings.",
+    tags: [
+      { name: "Red Team", color: "red-text-gradient" },
+      { name: "Blue Team", color: "cyan-text-gradient" },
+      { name: "AI Security", color: "orange-text-gradient" },
+      { name: "Docker", color: "blue-text-gradient" },
+      { name: "Zero Trust", color: "green-text-gradient" },
+    ],
+    image: redops,
+    highlights: [
+      "Red team capability: planner and worker agents run recon and exploit tooling inside disposable per-task sandbox containers — read-only root, no database access, no keys and a mandatory egress allowlist proxy.",
+      "Evidence-grade proof: a recording MITM proxy binds findings to captured request/response traffic; verified findings require verbatim evidence quotes and are re-checked by a retest agent.",
+      "Blue team controls: loopback-only console, sandbox-required posture, encrypted secrets, supply-chain verification (source-pinned release tag, digest-pinned bases, backdoor-indicator audit) and upstream security-drift tracking.",
+      "Human-in-the-loop control: target gate, per-action approval queue with recorded decisions, Turbo off, hard token/turn budgets and a noise governor (quiet/balanced) for production-safe pacing.",
+      "Operator tooling & governance: PowerShell CLI (doctor audit, health wait, backup/restore, upstream check), authorization/scope/ROE checklist, stop conditions and post-engagement cleanup runbook.",
+      "Upstream credit: the engine is open-source ARTEX v0.7.2 (BaaRai/ARTEX, AGPL-3.0). My work is the zero-trust wrapper, hardening, operator tooling and engagement governance built around it.",
+    ],
+  },
   {
     name: "Pertamina Logistics & Fuel Engine",
     description:

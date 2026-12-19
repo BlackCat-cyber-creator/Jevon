@@ -5,6 +5,8 @@ import { Anchor } from "lucide-react";
 import Navbar from "./components/layout/Navbar";
 import HeroSection from "./components/sections/HeroSection";
 import AboutSection from "./components/sections/AboutSection";
+import SecuritySection from "./components/sections/SecuritySection";
+import CredentialsSection from "./components/sections/CredentialsSection";
 import TechnologiesSection from "./components/sections/TechnologiesSection";
 import ProjectsSection from "./components/sections/ProjectsSection";
 import { config } from "./constants/config";
@@ -40,6 +42,12 @@ const App = () => {
 
             {/* Manifesto (About) — Profile Card + Engineering Pillars */}
             <AboutSection />
+
+            {/* War Room (Security) — Red Team × Blue Team Operations */}
+            <SecuritySection />
+
+            {/* Proof of Work (Credentials) — hidden until a verified credential is added */}
+            <CredentialsSection />
 
             {/* Arsenal (Technologies) — 3D Cannonball Orbs */}
             <TechnologiesSection />

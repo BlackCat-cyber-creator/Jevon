@@ -54,11 +54,11 @@ const ProjectModal: React.FC<IProjectModalProps> = ({ project, onClose }) => {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 16 }}
         transition={{ duration: 0.22, ease: "easeOut" }}
-        className="relative z-10 w-full max-w-2xl rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl overflow-hidden"
+        className="relative z-10 max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header image */}
-        <div className="relative h-48 sm:h-52 w-full bg-slate-950 overflow-hidden">
+        <div className="relative h-44 sm:h-52 w-full bg-slate-950 overflow-hidden">
           <img
             src={image}
             alt={name}
@@ -134,6 +134,13 @@ const ProjectModal: React.FC<IProjectModalProps> = ({ project, onClose }) => {
                 <ExternalLink size={13} /> Live Demo
               </a>
             )}
+            <button
+              type="button"
+              onClick={onClose}
+              className={`${githubLink || websiteLink ? "" : "ml-auto"} rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-medium text-slate-300 transition-all hover:border-slate-500 hover:text-white`}
+            >
+              Close
+            </button>
           </div>
         </div>
       </m.div>

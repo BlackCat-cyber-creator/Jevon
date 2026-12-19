@@ -6,6 +6,7 @@ import { projects } from "./projects";
 
 export const navLinks: TNavLink[] = [
   { id: "about", title: "Voyage" },
+  { id: "security", title: "War Room" },
   { id: "tech", title: "Arsenal" },
   { id: "work", title: "Heists" },
   { id: "contact", title: "Hail Captain" },

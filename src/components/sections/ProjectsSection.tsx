@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 
 import { projects } from "../../constants";
 import { config } from "../../constants/config";
@@ -103,8 +103,135 @@ const ProjectCard: React.FC<{
   );
 };
 
+const FeaturedProjectCard: React.FC<{
+  project: TProject;
+  onOpen: () => void;
+}> = ({ project, onOpen }) => {
+  const { name, description, tags, image, eyebrow, highlights, githubLink, websiteLink } = project;
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      aria-label={`View details for ${name}`}
+      onClick={onOpen}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
+      className="group relative mt-8 grid cursor-pointer grid-cols-1 overflow-hidden rounded-2xl border border-amber-400/25 bg-slate-900/70 backdrop-blur-xl transition-all duration-300 hover:border-amber-400/50 hover:shadow-gold-glow lg:grid-cols-[1.08fr_1fr]"
+    >
+      {/* Cover art */}
+      <div className="relative min-h-[220px] overflow-hidden bg-slate-950 sm:min-h-[280px] lg:min-h-[380px]">
+        <img
+          src={image}
+          alt={name}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/5 to-slate-950/30 lg:bg-gradient-to-r lg:from-slate-950/10 lg:via-transparent lg:to-slate-900/95" />
+
+        <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/40 bg-slate-950/75 px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-rose-300 backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-rose-400" /> Red Team
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-slate-950/75 px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-cyan-300 backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" /> Blue Team
+          </span>
+        </div>
+
+        <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-slate-950/75 px-3 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-amber-300 backdrop-blur-md">
+          <span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> Flagship Case Study
+        </span>
+
+        {/* Quick action links (only when links exist) */}
+        {(githubLink || websiteLink) && (
+          <div className="absolute bottom-4 right-4 flex items-center gap-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+            {githubLink && (
+              <a
+                href={githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name} source code`}
+                onClick={(e) => e.stopPropagation()}
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-700 bg-slate-900/90 text-slate-300 transition-all hover:border-slate-400 hover:text-white"
+              >
+                <GithubIcon size={13} />
+              </a>
+            )}
+            {websiteLink && (
+              <a
+                href={websiteLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name} live demo`}
+                onClick={(e) => e.stopPropagation()}
+                className="flex items-center gap-1 rounded-md bg-amber-500 px-2.5 py-1 text-[11px] font-semibold text-slate-950 transition-all hover:bg-amber-400"
+              >
+                <span>Live</span>
+                <ExternalLink size={10} />
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Briefing */}
+      <div className="flex flex-col justify-between p-6 sm:p-7 lg:p-8">
+        <div>
+          {eyebrow && (
+            <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-amber-400">
+              {eyebrow}
+            </p>
+          )}
+          <h3 className="mt-2 text-xl font-bold text-white transition-colors group-hover:text-amber-300 sm:text-2xl">
+            {name}
+          </h3>
+          <p className="mt-3 text-sm font-light leading-relaxed text-slate-300/85">{description}</p>
+
+          {highlights && highlights.length > 0 && (
+            <ul className="mt-4 space-y-2">
+              {highlights.slice(0, 3).map((highlight, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-2.5 text-xs font-light leading-relaxed text-slate-300/85"
+                >
+                  <CheckCircle2 size={14} className="mt-0.5 flex-shrink-0 text-amber-400" />
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
+          <div className="flex flex-wrap gap-x-2.5 gap-y-1">
+            {tags.map((tag) => (
+              <span key={tag.name} className={`text-[11px] font-mono ${tag.color}`}>
+                #{tag.name}
+              </span>
+            ))}
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-amber-300 transition-colors group-hover:text-amber-200">
+            Open mission briefing
+            <ArrowRight
+              size={13}
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const ProjectsSection = () => {
   const [selectedProject, setSelectedProject] = useState<TProject | null>(null);
+  const featuredProjects = projects.filter((project) => project.featured);
+  const regularProjects = projects.filter((project) => !project.featured);
 
   return (
     <>
@@ -116,9 +243,18 @@ const ProjectsSection = () => {
           {config.sections.works.content}
         </p>
 
-        {/* Sleek, compact 4-card responsive grid */}
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {projects.map((project) => (
+        {/* Flagship case study */}
+        {featuredProjects.map((project) => (
+          <FeaturedProjectCard
+            key={project.name}
+            project={project}
+            onOpen={() => setSelectedProject(project)}
+          />
+        ))}
+
+        {/* Compact responsive grid */}
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {regularProjects.map((project) => (
             <ProjectCard
               key={project.name}
               project={project}
