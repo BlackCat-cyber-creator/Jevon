@@ -5,7 +5,9 @@ export function useIntersectionObserver(
   initialState = false,
   threshold = 0.05
 ): boolean {
-  const [isIntersecting, setIsIntersecting] = useState(initialState);
+  const [isIntersecting, setIsIntersecting] = useState(() =>
+    typeof IntersectionObserver === "undefined" ? true : initialState
+  );
 
   useEffect(() => {
     const el = ref.current;

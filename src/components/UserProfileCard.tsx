@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useCallback, useMemo } from "react";
 import { config } from "../constants/config";
+import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
 import "./ProfileCard.css";
 
 interface UserProfileCardProps {
@@ -83,6 +84,19 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
 }) => {
   const wrapRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLElement>(null);
+  const metricsRef = useRef({ width: 1, height: 1 });
+  const hasPlayedIntroRef = useRef(false);
+  const pointerRafRef = useRef<number | null>(null);
+  const pendingPointerRef = useRef<{ x: number; y: number } | null>(null);
+  const isInView = useIntersectionObserver(wrapRef, false);
+
+  const cancelPointerUpdate = useCallback(() => {
+    if (pointerRafRef.current !== null) {
+      cancelAnimationFrame(pointerRafRef.current);
+    }
+    pointerRafRef.current = null;
+    pendingPointerRef.current = null;
+  }, []);
 
   const handleContactClick = useCallback(() => {
     window.open(config.html.instagram, "_blank", "noopener,noreferrer");
@@ -93,14 +107,20 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
 
     let rafId: number | null = null;
 
+    const measureCard = (card: HTMLElement) => {
+      metricsRef.current = {
+        width: card.clientWidth || 1,
+        height: card.clientHeight || 1,
+      };
+    };
+
     const updateCardTransform = (
       offsetX: number,
       offsetY: number,
-      card: HTMLElement,
+      _card: HTMLElement,
       wrap: HTMLElement
     ) => {
-      const width = card.clientWidth || 1;
-      const height = card.clientHeight || 1;
+      const { width, height } = metricsRef.current;
 
       const percentX = clamp((100 / width) * offsetX);
       const percentY = clamp((100 / height) * offsetY);
@@ -108,21 +128,18 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
       const centerX = percentX - 50;
       const centerY = percentY - 50;
 
-      const properties: Record<string, string> = {
-        "--pointer-x": `${percentX}%`,
-        "--pointer-y": `${percentY}%`,
-        "--background-x": `${adjust(percentX, 0, 100, 35, 65)}%`,
-        "--background-y": `${adjust(percentY, 0, 100, 35, 65)}%`,
-        "--pointer-from-center": `${clamp(Math.hypot(percentY - 50, percentX - 50) / 50, 0, 1)}`,
-        "--pointer-from-top": `${percentY / 100}`,
-        "--pointer-from-left": `${percentX / 100}`,
-        "--rotate-x": `${round(-(centerX / 5))}deg`,
-        "--rotate-y": `${round(centerY / 4)}deg`,
-      };
-
-      Object.entries(properties).forEach(([property, value]) => {
-        wrap.style.setProperty(property, value);
-      });
+      wrap.style.setProperty("--pointer-x", `${percentX}%`);
+      wrap.style.setProperty("--pointer-y", `${percentY}%`);
+      wrap.style.setProperty("--background-x", `${adjust(percentX, 0, 100, 35, 65)}%`);
+      wrap.style.setProperty("--background-y", `${adjust(percentY, 0, 100, 35, 65)}%`);
+      wrap.style.setProperty(
+        "--pointer-from-center",
+        `${clamp(Math.hypot(percentY - 50, percentX - 50) / 50, 0, 1)}`
+      );
+      wrap.style.setProperty("--pointer-from-top", `${percentY / 100}`);
+      wrap.style.setProperty("--pointer-from-left", `${percentX / 100}`);
+      wrap.style.setProperty("--rotate-x", `${round(-(centerX / 5))}deg`);
+      wrap.style.setProperty("--rotate-y", `${round(centerY / 4)}deg`);
     };
 
     const createSmoothAnimation = (
@@ -155,6 +172,7 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
     };
 
     return {
+      measureCard,
       updateCardTransform,
       createSmoothAnimation,
       cancelAnimation: () => {
@@ -178,7 +196,19 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
         return;
       }
 
-      animationHandlers.updateCardTransform(event.offsetX, event.offsetY, card, wrap);
+      pendingPointerRef.current = { x: event.offsetX, y: event.offsetY };
+      if (pointerRafRef.current !== null) return;
+
+      pointerRafRef.current = requestAnimationFrame(() => {
+        pointerRafRef.current = null;
+        const currentCard = cardRef.current;
+        const currentWrap = wrapRef.current;
+        const point = pendingPointerRef.current;
+        pendingPointerRef.current = null;
+
+        if (!currentCard || !currentWrap || !point || !animationHandlers) return;
+        animationHandlers.updateCardTransform(point.x, point.y, currentCard, currentWrap);
+      });
     },
     [animationHandlers]
   );
@@ -189,10 +219,12 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
 
     if (!card || !wrap || !animationHandlers) return;
 
+    cancelPointerUpdate();
     animationHandlers.cancelAnimation();
+    animationHandlers.measureCard(card);
     wrap.classList.add("active");
     card.classList.add("active");
-  }, [animationHandlers]);
+  }, [animationHandlers, cancelPointerUpdate]);
 
   const handlePointerLeave = useCallback(
     (event: PointerEvent) => {
@@ -201,6 +233,8 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
 
       if (!card || !wrap || !animationHandlers) return;
 
+      cancelPointerUpdate();
+      animationHandlers.measureCard(card);
       animationHandlers.createSmoothAnimation(
         ANIMATION_CONFIG.SMOOTH_DURATION,
         event.offsetX,
@@ -211,7 +245,7 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
       wrap.classList.remove("active");
       card.classList.remove("active");
     },
-    [animationHandlers]
+    [animationHandlers, cancelPointerUpdate]
   );
 
   useEffect(() => {
@@ -220,31 +254,53 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
     const card = cardRef.current;
     const wrap = wrapRef.current;
 
-    if (!card || !wrap) return;
+    if (!card || !wrap || !isInView) return;
 
+    animationHandlers.measureCard(card);
     card.addEventListener("pointerenter", handlePointerEnter);
     card.addEventListener("pointermove", handlePointerMove);
     card.addEventListener("pointerleave", handlePointerLeave);
 
-    const initialX = wrap.clientWidth - ANIMATION_CONFIG.INITIAL_X_OFFSET;
-    const initialY = ANIMATION_CONFIG.INITIAL_Y_OFFSET;
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => animationHandlers.measureCard(card))
+        : null;
+    resizeObserver?.observe(card);
 
-    animationHandlers.updateCardTransform(initialX, initialY, card, wrap);
-    animationHandlers.createSmoothAnimation(
-      ANIMATION_CONFIG.INITIAL_DURATION,
-      initialX,
-      initialY,
-      card,
-      wrap
-    );
+    if (!hasPlayedIntroRef.current) {
+      hasPlayedIntroRef.current = true;
+      const initialX = wrap.clientWidth - ANIMATION_CONFIG.INITIAL_X_OFFSET;
+      const initialY = ANIMATION_CONFIG.INITIAL_Y_OFFSET;
+
+      animationHandlers.updateCardTransform(initialX, initialY, card, wrap);
+      animationHandlers.createSmoothAnimation(
+        ANIMATION_CONFIG.INITIAL_DURATION,
+        initialX,
+        initialY,
+        card,
+        wrap
+      );
+    }
 
     return () => {
       card.removeEventListener("pointerenter", handlePointerEnter);
       card.removeEventListener("pointermove", handlePointerMove);
       card.removeEventListener("pointerleave", handlePointerLeave);
+      resizeObserver?.disconnect();
       animationHandlers.cancelAnimation();
+      cancelPointerUpdate();
+      wrap.classList.remove("active");
+      card.classList.remove("active");
     };
-  }, [enableTilt, animationHandlers, handlePointerMove, handlePointerEnter, handlePointerLeave]);
+  }, [
+    enableTilt,
+    animationHandlers,
+    isInView,
+    handlePointerMove,
+    handlePointerEnter,
+    handlePointerLeave,
+    cancelPointerUpdate,
+  ]);
 
   const cardStyle: CustomCSSProperties = useMemo(
     () => ({
@@ -259,7 +315,11 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
   );
 
   return (
-    <div ref={wrapRef} className={`pc-card-wrapper ${className}`.trim()} style={cardStyle}>
+    <div
+      ref={wrapRef}
+      className={`pc-card-wrapper ${isInView ? "" : "pc-paused"} ${className}`.trim()}
+      style={cardStyle}
+    >
       <section ref={cardRef} className="pc-card">
         <div className="pc-inside">
           <div className="pc-shine" />

@@ -54,6 +54,10 @@
   --card-opacity: 1;
 }
 
+.pc-card-wrapper.pc-paused .pc-shine {
+  animation-play-state: paused;
+}
+
 .pc-card-wrapper:hover::before,
 .pc-card-wrapper.active::before {
   filter: contrast(1) saturate(2) blur(40px) opacity(1);
