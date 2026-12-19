@@ -20,20 +20,20 @@ export const config = {
     ],
     badges: ["Red Team Ops", "Blue Team Defense", "AI / LLM Security"],
     tagline:
-      "Red team operator and blue team defender — adversary simulation, detection engineering and zero-trust hardening — plus engineering autonomous AI agents, production LLM & MCP workflows, scalable full-stack platforms, and immersive 3D web experiences built for 2026 and beyond.",
+      "Red team operator × blue team defender — I simulate real adversaries, then engineer the detection, hardening and zero-trust controls that stop them. AI-augmented security and 3D web craft.",
   },
   sections: {
     about: {
       p: "A Seadog's Manifesto",
       h2: "The Voyage.",
       content:
-        "Specialized in red team operations and blue team defense — adversary simulation, detection engineering, incident response and zero-trust hardening — alongside architecting autonomous AI agents, MCP & RAG pipelines, scalable full-stack platforms, and interactive 3D web experiences.",
+        "Red team operations and blue team defense, alongside autonomous AI agents, full-stack platforms and interactive 3D web.",
     },
     security: {
       p: "War Room · Red Team × Blue Team",
       h2: "Offense & Defense.",
       content:
-        "Two disciplines, one operator. I run authorized adversary simulations the way real threats operate — then engineer the detections, hardening and zero-trust guardrails that make those attacks fail the second time.",
+        "Authorized adversary simulation on offense, detection engineering and zero-trust hardening on defense — one operator, both sides of the kill chain.",
     },
     credentials: {
       p: "Verified Credentials",
@@ -45,19 +45,19 @@ export const config = {
       p: "Arsenal of the High Seas",
       h2: "Conquered Tech.",
       content:
-        "Interactive 3D golden orbs spanning offensive security, blue team operations, 2026 AI agent orchestration, full-stack frameworks, 3D WebGL, and cloud infrastructure.",
+        "17 interactive 3D orbs across offensive security, blue team operations, AI agents, full-stack frameworks and 3D WebGL.",
     },
     works: {
       p: "Grand Heists & Booty",
       h2: "Featured Treasures.",
       content:
-        "Flagship red/blue security engineering alongside production-shipped AI diagnostic assistants, full-stack logistics engines, and modern web applications.",
+        "A flagship red/blue operations lab, production AI systems, and full-stack web platforms.",
     },
     contact: {
       p: "Dispatch A Carrier Pigeon",
       h2: "Captain's Quarters.",
       content:
-        "Scoping an authorized penetration test, red/blue team exercise, or security hardening sprint? Need an AI agent system, full-stack platform, or interactive 3D web build? Drop a line below or hail directly via socials.",
+        "Scoping an authorized pentest, red/blue exercise or hardening sprint — or an AI, full-stack or 3D build? Send the brief.",
     },
   },
 };

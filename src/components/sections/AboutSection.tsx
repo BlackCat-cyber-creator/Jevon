@@ -132,17 +132,16 @@ const AboutSection = () => {
               pecialized in{" "}
               <span className="text-rose-300 font-medium">red team operations</span> and{" "}
               <span className="text-cyan-300 font-medium">blue team defense</span> — adversary
-              simulation, detection engineering and zero-trust hardening — alongside architecting{" "}
+              simulation, detection engineering and zero-trust hardening — alongside{" "}
               <span className="text-amber-300 font-medium">autonomous AI agents</span>,{" "}
-              <span className="text-cyan-300 font-medium">MCP &amp; RAG pipelines</span>, scalable
-              full-stack platforms, and interactive 3D web experiences. Armed with{" "}
+              <span className="text-cyan-300 font-medium">MCP &amp; RAG pipelines</span>,
+              full-stack platforms and interactive 3D web. Armed with{" "}
               <span className="text-cyan-300 font-medium">TypeScript</span>,{" "}
               <span className="text-cyan-300 font-medium">Python</span>,{" "}
               <span className="text-cyan-300 font-medium">React / Next.js</span>,{" "}
-              <span className="text-cyan-300 font-medium">Node.js</span>,{" "}
               <span className="text-amber-300 font-medium">MITRE ATT&amp;CK</span> and{" "}
               <span className="text-amber-300 font-medium">Three.js</span>, I build resilient
-              AI-native systems and evidence-backed security operations built for 2026 and beyond.
+              systems that hold under fire.
             </p>
           </m.div>
         </div>

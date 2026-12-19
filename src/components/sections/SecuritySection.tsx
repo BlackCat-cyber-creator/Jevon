@@ -35,16 +35,15 @@ const operatorCards: TOperatorCard[] = [
     title: "Red Team Operations",
     tagline: "“Think like the adversary. Prove what's exploitable.”",
     intro:
-      "I emulate real threat actors against authorized scopes — chaining reconnaissance, exploitation and post-exploitation into attacks that prove real business impact.",
+      "Authorized adversary simulation that proves what's actually exploitable — not what a scanner guesses.",
     capabilities: [
-      "Reconnaissance & attack-surface mapping: OSINT, subdomains, exposed services, leaked credentials",
-      "Web, API & business-logic exploitation: OWASP Top 10, auth/session, access control, injection, SSRF",
-      "Active Directory & internal attacks: Kerberos abuse, ACLs, trust paths, privilege escalation, lateral movement",
-      "Payload craft, C2 & post-exploitation: initial access, persistence, data-exfil simulation, clean-up",
-      "AI / LLM red teaming: prompt injection, agent & tool abuse, guardrail bypass, RAG poisoning",
-      "Evidence-bound reporting: reproducible PoCs, captured request/response proof, CVSS scoring, prioritized fixes",
+      "Recon & attack-surface mapping: OSINT, subdomains, exposed services",
+      "Web, API & business-logic exploitation: OWASP Top 10, auth, access control, injection, SSRF",
+      "Active Directory, privilege escalation & lateral movement",
+      "C2, post-exploitation & AI/LLM red teaming: prompt injection, tool abuse",
+      "Evidence-bound reporting: reproducible PoCs, captured traffic, CVSS, fixes",
     ],
-    outputs: "Attack narrative · PoC pack · CVSS findings · Remediation roadmap",
+    outputs: "PoC pack · CVSS findings · attack narrative · remediation roadmap",
     icon: <Crosshair size={26} />,
   },
   {
@@ -53,16 +52,15 @@ const operatorCards: TOperatorCard[] = [
     title: "Blue Team Defense",
     tagline: "“Detect what matters. Harden what's left.”",
     intro:
-      "I engineer the defense that makes the next attack fail — turning adversary tradecraft into detection content, zero-trust controls and measurable response capability.",
+      "Defense engineering that turns every red-team finding into detection, hardening and a retest that proves it's closed.",
     capabilities: [
-      "Detection engineering & SIEM buildout: high-signal use cases, tuning, false-positive control, ATT&CK coverage maps",
-      "Threat hunting & telemetry analysis: endpoint, network, identity, cloud, proxy and application logs",
-      "Incident response & DFIR: triage, containment, timeline reconstruction, root-cause analysis, lessons learned",
-      "Zero-trust hardening: least privilege, segmentation, egress allowlists, sandboxing, secrets hygiene",
-      "Supply-chain & build security: pinned sources, digest pinning, image backdoor audits, upstream drift monitoring",
-      "Purple-team validation: retests, detection-gap closure and before/after coverage evidence",
+      "Detection engineering & SIEM use cases: ATT&CK-mapped, high-signal, tuned",
+      "Threat hunting & DFIR across endpoint, identity, network and cloud telemetry",
+      "Incident response: triage, containment, timelines, root cause, lessons learned",
+      "Zero-trust hardening: least privilege, segmentation, egress control, secrets hygiene",
+      "Supply-chain audit & purple-team retests with before/after coverage",
     ],
-    outputs: "Detection pack · Hardening baseline · IR playbook · Retest proof",
+    outputs: "Detection pack · hardening baseline · IR playbook · retest proof",
     icon: <ShieldCheck size={26} />,
   },
 ];
@@ -96,31 +94,31 @@ const lifecycle = [
   {
     step: "01",
     title: "Recon & Scope",
-    detail: "OSINT, attack-surface mapping and signed rules of engagement before a single packet moves.",
+    detail: "OSINT, attack surface and signed rules of engagement.",
     icon: Radar,
   },
   {
     step: "02",
     title: "Adversary Simulation",
-    detail: "ATT&CK-aligned exploit chains across web, API, identity and AI surfaces — evidence captured at every hop.",
+    detail: "ATT&CK-mapped exploit chains, evidence at every hop.",
     icon: Crosshair,
   },
   {
     step: "03",
     title: "Detect & Respond",
-    detail: "Telemetry review, detection content and incident playbooks built around the exact techniques used.",
+    detail: "Detections and IR playbooks built around the attack.",
     icon: Eye,
   },
   {
     step: "04",
     title: "Harden & Automate",
-    detail: "Zero-trust guardrails, least privilege, egress allowlists, supply-chain checks and automated verification.",
+    detail: "Least privilege, egress control, supply-chain checks.",
     icon: Lock,
   },
   {
     step: "05",
     title: "Report & Retest",
-    detail: "Evidence-bound findings, CVSS scoring, remediation roadmap and a purple-team retest that proves closure.",
+    detail: "Evidence-bound findings, fixes and purple-team retest.",
     icon: FileSearch,
   },
 ];
@@ -130,19 +128,15 @@ const toolkit = [
   "Nmap",
   "Metasploit",
   "Wireshark",
-  "ffuf",
-  "Nuclei",
   "SQLMap",
+  "Nuclei",
   "Ghidra",
   "Sigma",
   "YARA",
   "MITRE ATT&CK",
-  "MITRE D3FEND",
   "OWASP Top 10",
   "Docker",
-  "PostgreSQL",
   "PowerShell",
-  "Bash",
   "Python",
   "Linux",
   "Git",
@@ -160,7 +154,7 @@ const SecuritySection = () => {
       <span className="hash-span">&nbsp;</span>
 
       <Header useMotion={true} {...config.sections.security} />
-      <p className="text-slate-300/80 mt-2.5 max-w-3xl text-sm leading-relaxed font-light">
+      <p className="text-slate-300/80 mt-2.5 max-w-2xl text-sm leading-relaxed font-light">
         {config.sections.security.content}
       </p>
 
@@ -207,7 +201,7 @@ const SecuritySection = () => {
                 {card.intro}
               </p>
 
-              <ul className="relative mt-5 space-y-2.5 flex-1">
+              <ul className="relative mt-4 space-y-2.5 flex-1">
                 {card.capabilities.map((capability) => (
                   <li
                     key={capability}
@@ -220,7 +214,7 @@ const SecuritySection = () => {
               </ul>
 
               <div
-                className={`relative mt-6 rounded-xl border px-4 py-3 text-[11px] font-mono leading-relaxed ${a.outputBox}`}
+                className={`relative mt-5 rounded-xl border px-4 py-3 text-[11px] font-mono leading-relaxed ${a.outputBox}`}
               >
                 <span className={`font-semibold uppercase tracking-wider ${a.outputLabel}`}>
                   Outputs:{" "}
@@ -233,7 +227,7 @@ const SecuritySection = () => {
       </div>
 
       {/* Engagement lifecycle */}
-      <m.div variants={fadeIn("up", "tween", 0.15, 0.7)} className="mt-14">
+      <m.div variants={fadeIn("up", "tween", 0.15, 0.7)} className="mt-12">
         <h3 className="text-xs font-mono font-semibold uppercase tracking-widest text-amber-400/80 mb-5 flex items-center gap-3">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-amber-400/20" />
           Engagement Lifecycle
@@ -268,7 +262,7 @@ const SecuritySection = () => {
       </m.div>
 
       {/* Toolkit */}
-      <m.div variants={fadeIn("up", "tween", 0.2, 0.7)} className="mt-12">
+      <m.div variants={fadeIn("up", "tween", 0.2, 0.7)} className="mt-10">
         <div className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/50 p-5 sm:p-6 backdrop-blur-xl sm:flex-row sm:items-center">
           <div className="flex items-center gap-2.5 sm:w-56 flex-shrink-0">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-500/10 text-amber-300">

@@ -12,7 +12,7 @@ export const projects: TProject[] = [
     eyebrow: "Flagship · Security Engineering",
     featured: true,
     description:
-      "An LLM-augmented adversary-simulation and defensive-engineering range built on the open-source ARTEX engine (credited upstream). I deployed it from pinned source inside a zero-trust operator wrapper: isolated workers, egress allowlist, recording proxy, human approval gates, budget/noise governors and evidence-bound findings.",
+      "An LLM-augmented red/blue operations lab built on the open-source ARTEX engine (credited upstream) — hardened with sandboxed workers, an egress allowlist, a recording proxy, approval gates and evidence-bound findings.",
     tags: [
       { name: "Red Team", color: "red-text-gradient" },
       { name: "Blue Team", color: "cyan-text-gradient" },
@@ -22,12 +22,11 @@ export const projects: TProject[] = [
     ],
     image: redops,
     highlights: [
-      "Red team capability: planner and worker agents run recon and exploit tooling inside disposable per-task sandbox containers — read-only root, no database access, no keys and a mandatory egress allowlist proxy.",
-      "Evidence-grade proof: a recording MITM proxy binds findings to captured request/response traffic; verified findings require verbatim evidence quotes and are re-checked by a retest agent.",
-      "Blue team controls: loopback-only console, sandbox-required posture, encrypted secrets, supply-chain verification (source-pinned release tag, digest-pinned bases, backdoor-indicator audit) and upstream security-drift tracking.",
-      "Human-in-the-loop control: target gate, per-action approval queue with recorded decisions, Turbo off, hard token/turn budgets and a noise governor (quiet/balanced) for production-safe pacing.",
-      "Operator tooling & governance: PowerShell CLI (doctor audit, health wait, backup/restore, upstream check), authorization/scope/ROE checklist, stop conditions and post-engagement cleanup runbook.",
-      "Upstream credit: the engine is open-source ARTEX v0.7.2 (BaaRai/ARTEX, AGPL-3.0). My work is the zero-trust wrapper, hardening, operator tooling and engagement governance built around it.",
+      "Upstream credit: runs open-source ARTEX v0.7.2 (BaaRai/ARTEX, AGPL-3.0). My work is the zero-trust wrapper, hardening, operator CLI and engagement governance around it.",
+      "Sandboxed per-task workers, egress allowlist and a recording MITM proxy bind every finding to real traffic evidence.",
+      "Human approval queue, hard token/turn budgets and a quiet/balanced noise governor keep engagements in scope and production-safe.",
+      "Blue-team controls: loopback-only console, encrypted secrets, supply-chain audit (pinned source, digest-pinned bases, backdoor checks) and upstream drift tracking.",
+      "Operator CLI + governance: doctor, health, backup/restore, authorization/ROE checklist, stop conditions and cleanup runbook.",
     ],
   },
   {
