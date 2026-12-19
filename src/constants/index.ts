@@ -9,6 +9,7 @@ export const navLinks: TNavLink[] = [
   { id: "security", title: "War Room" },
   { id: "tech", title: "Arsenal" },
   { id: "work", title: "Heists" },
+  { id: "credentials", title: "Proof" },
   { id: "contact", title: "Hail Captain" },
 ];
 

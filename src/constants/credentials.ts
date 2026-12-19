@@ -18,4 +18,15 @@ export type TCredential = {
   summary?: string;
 };
 
-export const credentials: TCredential[] = [];
+export const credentials: TCredential[] = [
+  {
+    name: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "dcfc36b1-78b9-4628-b71f-7897e284c435",
+    verifyUrl:
+      "https://www.credly.com/badges/c0db996e-6a87-431f-a835-788f8b6ea1ae/public_url",
+    summary:
+      "Cybersecurity fundamentals: threats, vulnerabilities, privacy, and organizational defense. Course final exam passed at 100%.",
+  },
+];
