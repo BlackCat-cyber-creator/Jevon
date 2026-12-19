@@ -218,12 +218,7 @@ const ShipInBottleCanvas: React.FC = () => {
 
   return (
     <div ref={containerRef} className="relative h-full w-full">
-      <CanvasLoadingOverlay
-        progress={progress}
-        visible={!loaded}
-        label="Loading Vessel"
-        className="md:pl-[38%]"
-      />
+      <CanvasLoadingOverlay progress={progress} visible={!loaded} className="md:pl-[38%]" />
       <WebGLErrorBoundary fallbackLabel="3D Ship in a Bottle requires WebGL">
         <Canvas
           shadows={!useLightMobile}

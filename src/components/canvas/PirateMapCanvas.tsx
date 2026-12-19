@@ -179,7 +179,7 @@ const PirateMapCanvas: React.FC = () => {
 
   return (
     <div ref={containerRef} className="relative h-full w-full">
-      <CanvasLoadingOverlay progress={progress} visible={!loaded} label="Unrolling Map" />
+      <CanvasLoadingOverlay progress={progress} visible={!loaded} />
       <WebGLErrorBoundary fallbackLabel="3D Pirate Map requires WebGL">
         <Canvas
           shadows={!useLightMobile}

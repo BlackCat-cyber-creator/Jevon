@@ -165,9 +165,7 @@ const HeroSection = () => {
 
       {/* Full-screen 3D Ship in Bottle Canvas */}
       <div className="absolute inset-0 pointer-events-none md:pointer-events-auto z-10">
-        <Suspense
-          fallback={<CanvasLoadingOverlay progress={0} label="Loading Vessel" className="md:pl-[38%]" />}
-        >
+        <Suspense fallback={<CanvasLoadingOverlay progress={0} className="md:pl-[38%]" />}>
           <ShipInBottleCanvas />
         </Suspense>
       </div>
