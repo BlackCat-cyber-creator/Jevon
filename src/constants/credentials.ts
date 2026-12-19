@@ -20,6 +20,16 @@ export type TCredential = {
 
 export const credentials: TCredential[] = [
   {
+    name: "Ethical Hacker",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "0c48e6c9-15f1-4311-ae43-053eba50b901",
+    verifyUrl:
+      "https://www.credly.com/badges/cbd789f0-2353-4187-ab45-1015d08e11cd/public_url",
+    summary:
+      "Offensive security and penetration testing: recon, enumeration, exploitation, social engineering, reporting, and security tools. Course final exam passed at 100%.",
+  },
+  {
     name: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
