@@ -29,7 +29,7 @@ export const credentials: TCredential[] = [
     verifyUrl:
       "https://www.credly.com/badges/cbd789f0-2353-4187-ab45-1015d08e11cd/public_url",
     summary:
-      "Offensive security and penetration testing: recon, enumeration, exploitation, social engineering, reporting, and security tools. Course final exam passed at 100%.",
+      "Offensive security and penetration testing: recon, enumeration, exploitation, social engineering, reporting, and security tools.",
   },
   {
     name: "Python Essentials 2",
@@ -39,7 +39,7 @@ export const credentials: TCredential[] = [
     verifyUrl:
       "https://www.credly.com/badges/90fd4eec-600a-4430-a175-77bb5af04209/public_url",
     summary:
-      "Intermediate Python: modules, packages, exceptions, file processing, generators, iterators, and object-oriented programming. Final exam passed at 100%.",
+      "Intermediate Python: modules, packages, exceptions, file processing, generators, iterators, and object-oriented programming.",
   },
   {
     name: "JavaScript Essentials 2",
@@ -49,7 +49,7 @@ export const credentials: TCredential[] = [
     verifyUrl:
       "https://www.credly.com/badges/d2a3ee61-8d92-441d-b3c3-7728969b04e6/public_url",
     summary:
-      "Advanced JavaScript: object-oriented programming with classes and prototypes, built-in objects, Map and Set, and asynchronous programming. Final exam passed at 100%.",
+      "Advanced JavaScript: object-oriented programming with classes and prototypes, built-in objects, Map and Set, and asynchronous programming.",
   },
   {
     name: "Data Science Essentials with Python",
@@ -59,7 +59,7 @@ export const credentials: TCredential[] = [
     verifyUrl:
       "https://www.credly.com/badges/631636f4-3fcd-43ef-b3bc-2d5ab3e7617b/public_url",
     summary:
-      "Data analysis with Python: Pandas, Matplotlib, data cleaning, exploratory analysis, visualization, and communicating insights through guided projects. Final exam passed at 90%.",
+      "Data analysis with Python: Pandas, Matplotlib, data cleaning, exploratory analysis, visualization, and communicating insights through guided projects.",
   },
   {
     name: "Linux Essentials",
@@ -69,7 +69,7 @@ export const credentials: TCredential[] = [
     verifyUrl:
       "https://www.credly.com/badges/37d3bab9-9067-44d4-8e60-bcae4d10270e/public_url",
     summary:
-      "Linux fundamentals with NDG: command line, file management, users and permissions, backups, system security, and basic scripting. Final Comprehensive Exam 77/80 (96.25%).",
+      "Linux fundamentals with NDG: command line, file management, users and permissions, backups, system security, and basic scripting.",
   },
   {
     name: "Python Essentials 1",
@@ -79,7 +79,7 @@ export const credentials: TCredential[] = [
     verifyUrl:
       "https://www.credly.com/badges/48c920c1-9fbb-4c2b-b3e4-b0db618df246/public_url",
     summary:
-      "Python programming fundamentals: syntax, data types, control flow, functions, collections, exceptions, and the Python Standard Library. Final exam passed at 94%.",
+      "Python programming fundamentals: syntax, data types, control flow, functions, collections, exceptions, and the Python Standard Library.",
   },
   {
     name: "JavaScript Essentials 1",
@@ -89,7 +89,7 @@ export const credentials: TCredential[] = [
     verifyUrl:
       "https://www.credly.com/badges/2a65f9df-808b-454d-9da6-6526ce7242f3/public_url",
     summary:
-      "JavaScript fundamentals: variables, operators, control flow, functions, data types, debugging, and algorithmic problem solving. Final exam passed at 90%.",
+      "JavaScript fundamentals: variables, operators, control flow, functions, data types, debugging, and algorithmic problem solving.",
   },
   {
     name: "HTML Essentials",
@@ -99,7 +99,7 @@ export const credentials: TCredential[] = [
     verifyUrl:
       "https://www.credly.com/badges/dc7253bb-aef3-40a5-b075-520f8acb6823/public_url",
     summary:
-      "HTML5 fundamentals: document structure, text formatting, hyperlinks, multimedia, forms, accessibility, and web development best practices. Final exam passed at 95%.",
+      "HTML5 fundamentals: document structure, text formatting, hyperlinks, multimedia, forms, accessibility, and web development best practices.",
   },
   {
     name: "Introduction to Modern AI",
@@ -109,7 +109,7 @@ export const credentials: TCredential[] = [
     verifyUrl:
       "https://www.credly.com/badges/93e89ae9-4a76-4257-a9a0-727e3595f9d3/public_url",
     summary:
-      "Practical AI literacy: prompting chatbots, computer vision, machine translation, and how modern AI models work. Course assessment passed at 100%.",
+      "Practical AI literacy: prompting chatbots, computer vision, machine translation, and how modern AI models work.",
   },
   {
     name: "Introduction to Cybersecurity",
@@ -119,6 +119,6 @@ export const credentials: TCredential[] = [
     verifyUrl:
       "https://www.credly.com/badges/c0db996e-6a87-431f-a835-788f8b6ea1ae/public_url",
     summary:
-      "Cybersecurity fundamentals: threats, vulnerabilities, privacy, and organizational defense. Course final exam passed at 100%.",
+      "Cybersecurity fundamentals: threats, vulnerabilities, privacy, and organizational defense.",
   },
 ];
