@@ -37,6 +37,8 @@ const Navbar = () => {
       { rootMargin: "-25% 0px -50% 0px", threshold: 0.1 }
     );
 
+    let mutationObserver: MutationObserver | null = null;
+
     const observeSections = () => {
       document.querySelectorAll("section[id]").forEach((section) => {
         if (!observed.has(section)) {
@@ -44,20 +46,30 @@ const Navbar = () => {
           observer.observe(section);
         }
       });
+
+      const contactSection = document.getElementById("contact");
+      if (contactSection && observed.has(contactSection)) {
+        mutationObserver?.disconnect();
+        mutationObserver = null;
+      }
     };
 
     observeSections();
 
-    // Re-observe when lazy-loaded sections (e.g. #contact) mount into DOM
-    const mutationObserver = new MutationObserver(observeSections);
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
+    // Re-observe only until lazy-loaded #contact mounts into DOM, then disconnect
+    const contactSection = document.getElementById("contact");
+    if (!contactSection || !observed.has(contactSection)) {
+      const root = document.getElementById("main-content") ?? document.body;
+      mutationObserver = new MutationObserver(observeSections);
+      mutationObserver.observe(root, { childList: true, subtree: true });
+    }
 
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
       observer.disconnect();
-      mutationObserver.disconnect();
+      mutationObserver?.disconnect();
     };
   }, []);
 

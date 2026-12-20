@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useCallback, useMemo } from "react";
 import { config } from "../constants/config";
 import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
+import { usePageVisibility } from "../hooks/usePageVisibility";
 import "./ProfileCard.css";
 
 interface UserProfileCardProps {
@@ -89,6 +90,8 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
   const pointerRafRef = useRef<number | null>(null);
   const pendingPointerRef = useRef<{ x: number; y: number } | null>(null);
   const isInView = useIntersectionObserver(wrapRef, false);
+  const isVisible = usePageVisibility();
+  const isActiveInView = isInView && isVisible;
 
   const cancelPointerUpdate = useCallback(() => {
     if (pointerRafRef.current !== null) {
@@ -254,7 +257,7 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
     const card = cardRef.current;
     const wrap = wrapRef.current;
 
-    if (!card || !wrap || !isInView) return;
+    if (!card || !wrap || !isActiveInView) return;
 
     animationHandlers.measureCard(card);
     card.addEventListener("pointerenter", handlePointerEnter);
@@ -295,7 +298,7 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
   }, [
     enableTilt,
     animationHandlers,
-    isInView,
+    isActiveInView,
     handlePointerMove,
     handlePointerEnter,
     handlePointerLeave,
@@ -317,7 +320,7 @@ const UserProfileCardComponent: React.FC<UserProfileCardProps> = ({
   return (
     <div
       ref={wrapRef}
-      className={`pc-card-wrapper ${isInView ? "" : "pc-paused"} ${className}`.trim()}
+      className={`pc-card-wrapper ${isActiveInView ? "" : "pc-paused"} ${className}`.trim()}
       style={cardStyle}
     >
       <section ref={cardRef} className="pc-card">

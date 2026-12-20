@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import React, { Suspense, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   ContactShadows,
@@ -10,6 +10,7 @@ import {
 import * as THREE from "three";
 
 import { CanvasLoadingOverlay } from "../layout/CanvasLoader";
+import { AdaptivePerformance } from "./AdaptivePerformance";
 import WebGLErrorBoundary from "./WebGLErrorBoundary";
 import { useIntersectionObserver } from "../../hooks/useIntersectionObserver";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
@@ -164,7 +165,7 @@ const ShipInBottle: React.FC<IShipProps> = ({ isMobile, isConstrained, shipUrl, 
         intensity={2.5}
         color="#fffbeb"
         castShadow={!useLightGlass}
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={[512, 512]}
         shadow-bias={-0.0001}
       />
 
@@ -200,21 +201,75 @@ const ShipInBottle: React.FC<IShipProps> = ({ isMobile, isConstrained, shipUrl, 
   );
 };
 
+const MemoizedShipInBottle = memo(ShipInBottle);
+
 const ShipInBottleCanvas: React.FC = () => {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const isVisible = usePageVisibility();
   const containerRef = useRef<HTMLDivElement>(null);
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const isInView = useIntersectionObserver(containerRef, true);
   const isConstrained = useMemo(() => isConstrainedDevice(), []);
   const shipUrl = useMemo(() => getModelPath("ship", isConstrained), [isConstrained]);
   const progress = useModelProgress(shipUrl);
   const [loaded, setLoaded] = useState(false);
+  const [perfFactor, setPerfFactor] = useState(1);
 
   useEffect(() => {
     preloadModel(shipUrl);
   }, [shipUrl]);
 
   const useLightMobile = isMobile || isConstrained;
+  const baseMaxDpr = isConstrained ? 1 : isMobile ? 1.25 : 1.5;
+
+  const dpr = useMemo<[number, number]>(
+    () => [1, Number((1 + (baseMaxDpr - 1) * perfFactor).toFixed(2))],
+    [baseMaxDpr, perfFactor]
+  );
+
+  const handleCreated = useCallback(
+    ({ gl }: { gl: THREE.WebGLRenderer }) => {
+      rendererRef.current = gl;
+      if (!useLightMobile) {
+        gl.transmissionResolutionScale = 0.5;
+      }
+    },
+    [useLightMobile]
+  );
+
+  const handleFactorChange = useCallback(
+    (factor: number) => {
+      setPerfFactor(factor);
+      if (!useLightMobile && rendererRef.current) {
+        rendererRef.current.transmissionResolutionScale = Number(
+          (0.35 + 0.15 * factor).toFixed(2)
+        );
+      }
+    },
+    [useLightMobile]
+  );
+
+  const cameraConfig = useMemo(
+    () => ({
+      position: (isMobile ? [0, 2.2, 13] : [16, 2.5, 6]) as [number, number, number],
+      fov: isMobile ? 34 : 26,
+    }),
+    [isMobile]
+  );
+
+  const glConfig = useMemo(
+    () => ({
+      preserveDrawingBuffer: false,
+      powerPreference: (useLightMobile ? "low-power" : "high-performance") as WebGLPowerPreference,
+      antialias: !useLightMobile,
+      stencil: false,
+      toneMapping: THREE.ACESFilmicToneMapping,
+      toneMappingExposure: 1.08,
+    }),
+    [useLightMobile]
+  );
+
+  const handleLoaded = useCallback(() => setLoaded(true), []);
 
   return (
     <div ref={containerRef} className="relative h-full w-full">
@@ -223,19 +278,15 @@ const ShipInBottleCanvas: React.FC = () => {
         <Canvas
           shadows={!useLightMobile}
           frameloop={isInView && isVisible ? "always" : "never"}
-          dpr={isConstrained ? [1, 1] : isMobile ? [1, 1.25] : [1, 1.5]}
-          camera={{
-            position: isMobile ? [0, 2.2, 13] : [16, 2.5, 6],
-            fov: isMobile ? 34 : 26,
-          }}
-          gl={{
-            preserveDrawingBuffer: false,
-            powerPreference: useLightMobile ? "low-power" : "high-performance",
-            antialias: !useLightMobile,
-            toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.08,
-          }}
+          dpr={dpr}
+          camera={cameraConfig}
+          gl={glConfig}
+          onCreated={handleCreated}
         >
+          <AdaptivePerformance
+            enabled={baseMaxDpr > 1 || !useLightMobile}
+            onFactorChange={handleFactorChange}
+          />
           <Suspense fallback={null}>
             {!isMobile && (
               <OrbitControls
@@ -246,11 +297,11 @@ const ShipInBottleCanvas: React.FC = () => {
                 target={[3.0, 0.0, 0]}
               />
             )}
-            <ShipInBottle
+            <MemoizedShipInBottle
               isMobile={isMobile}
               isConstrained={isConstrained}
               shipUrl={shipUrl}
-              onLoaded={() => setLoaded(true)}
+              onLoaded={handleLoaded}
             />
           </Suspense>
           <Preload all />
@@ -260,4 +311,4 @@ const ShipInBottleCanvas: React.FC = () => {
   );
 };
 
-export default ShipInBottleCanvas;
+export default memo(ShipInBottleCanvas);

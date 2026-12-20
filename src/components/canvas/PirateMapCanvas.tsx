@@ -1,4 +1,4 @@
-import { Suspense, memo, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   ContactShadows,
@@ -11,6 +11,7 @@ import {
 import * as THREE from "three";
 
 import { CanvasLoadingOverlay } from "../layout/CanvasLoader";
+import { AdaptivePerformance } from "./AdaptivePerformance";
 import WebGLErrorBoundary from "./WebGLErrorBoundary";
 import { useIntersectionObserver } from "../../hooks/useIntersectionObserver";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
@@ -128,7 +129,7 @@ const PirateMap: React.FC<IPirateMapProps> = ({ isMobile, isConstrained, mapUrl,
         intensity={2.5}
         color="#ffffff"
         castShadow={!useLightMobile}
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={[512, 512]}
         shadow-bias={-0.0001}
       />
 
@@ -170,12 +171,43 @@ const PirateMapCanvas: React.FC = () => {
   const mapUrl = useMemo(() => getModelPath("map", isConstrained), [isConstrained]);
   const progress = useModelProgress(mapUrl);
   const [loaded, setLoaded] = useState(false);
+  const [perfFactor, setPerfFactor] = useState(1);
 
   useEffect(() => {
     preloadModel(mapUrl);
   }, [mapUrl]);
 
   const useLightMobile = isMobile || isConstrained;
+  const baseMaxDpr = isConstrained ? 1 : isMobile ? 1.25 : 1.5;
+
+  const dpr = useMemo<[number, number]>(
+    () => [1, Number((1 + (baseMaxDpr - 1) * perfFactor).toFixed(2))],
+    [baseMaxDpr, perfFactor]
+  );
+
+  const glConfig = useMemo(
+    () => ({
+      preserveDrawingBuffer: false,
+      antialias: !useLightMobile,
+      stencil: false,
+      powerPreference: (useLightMobile ? "low-power" : "high-performance") as WebGLPowerPreference,
+      toneMapping: THREE.ACESFilmicToneMapping,
+      toneMappingExposure: 1.05,
+    }),
+    [useLightMobile]
+  );
+
+  const cameraConfig = useMemo(
+    () => ({
+      fov: isMobile ? 38 : 30,
+      near: 0.1,
+      far: 200,
+      position: (isMobile ? [-1.8, 1.8, 6.2] : [-2.5, 1.8, 5.8]) as [number, number, number],
+    }),
+    [isMobile]
+  );
+
+  const handleLoaded = useCallback(() => setLoaded(true), []);
 
   return (
     <div ref={containerRef} className="relative h-full w-full">
@@ -184,21 +216,11 @@ const PirateMapCanvas: React.FC = () => {
         <Canvas
           shadows={!useLightMobile}
           frameloop={isInView && isVisible ? "always" : "never"}
-          dpr={isConstrained ? [1, 1] : isMobile ? [1, 1.25] : [1, 1.5]}
-          gl={{
-            preserveDrawingBuffer: false,
-            antialias: !useLightMobile,
-            powerPreference: useLightMobile ? "low-power" : "high-performance",
-            toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.05,
-          }}
-          camera={{
-            fov: isMobile ? 38 : 30,
-            near: 0.1,
-            far: 200,
-            position: isMobile ? [-1.8, 1.8, 6.2] : [-2.5, 1.8, 5.8],
-          }}
+          dpr={dpr}
+          gl={glConfig}
+          camera={cameraConfig}
         >
+          <AdaptivePerformance enabled={baseMaxDpr > 1} onFactorChange={setPerfFactor} />
           <Suspense fallback={null}>
             {!isMobile && (
               <OrbitControls
@@ -214,7 +236,7 @@ const PirateMapCanvas: React.FC = () => {
               isMobile={isMobile}
               isConstrained={isConstrained}
               mapUrl={mapUrl}
-              onLoaded={() => setLoaded(true)}
+              onLoaded={handleLoaded}
             />
             <Preload all />
           </Suspense>
@@ -224,4 +246,4 @@ const PirateMapCanvas: React.FC = () => {
   );
 };
 
-export default PirateMapCanvas;
+export default memo(PirateMapCanvas);

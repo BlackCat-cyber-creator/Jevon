@@ -2,7 +2,12 @@ import React, { useState, useRef, useEffect, useLayoutEffect, memo, useCallback,
 import { useTexture } from "@react-three/drei";
 import { m, AnimatePresence } from "framer-motion";
 
-import { TechBallsCanvas, type IDragOffset, type ISlotRect } from "../canvas/TechBall";
+import {
+  TechBallsCanvas,
+  type IDragOffset,
+  type ISlotRect,
+  type IVisibleBand,
+} from "../canvas/TechBall";
 import WebGLErrorBoundary from "../canvas/WebGLErrorBoundary";
 import { techClusters, technologies } from "../../constants/technologies";
 import { config } from "../../constants/config";
@@ -214,6 +219,7 @@ const TechnologiesSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const slotElsRef = useRef<(HTMLDivElement | null)[]>([]);
   const rectsRef = useRef<(ISlotRect | null)[]>(new Array(TECH_ICONS.length).fill(null));
+  const visibleBandRef = useRef<IVisibleBand>({ minTop: -Infinity, maxTop: Infinity });
   const dragRef = useRef<IDragOffset[]>(
     Array.from({ length: TECH_ICONS.length }, () => ({ rx: 0, ry: 0, dragging: false }))
   );
@@ -235,6 +241,11 @@ const TechnologiesSection = () => {
     const cRect = container.getBoundingClientRect();
     if (cRect.width === 0 || cRect.height === 0) return;
 
+    visibleBandRef.current = {
+      minTop: -cRect.top - 48,
+      maxTop: window.innerHeight - cRect.top + 48,
+    };
+
     for (let i = 0; i < TECH_ICONS.length; i++) {
       const el = slotElsRef.current[i];
       if (!el) {
@@ -244,12 +255,41 @@ const TechnologiesSection = () => {
       const sRect = el.getBoundingClientRect();
       rectsRef.current[i] = {
         left: sRect.left - cRect.left,
+        top: sRect.top - cRect.top,
         bottom: cRect.bottom - sRect.bottom,
         width: sRect.width,
         height: sRect.height,
       };
     }
   }, []);
+
+  useEffect(() => {
+    if (!isInView) return;
+
+    let rafId: number | null = null;
+    const updateVisibleBand = () => {
+      rafId = null;
+      const container = containerRef.current;
+      if (!container) return;
+      const cRect = container.getBoundingClientRect();
+      visibleBandRef.current = {
+        minTop: -cRect.top - 48,
+        maxTop: window.innerHeight - cRect.top + 48,
+      };
+    };
+
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(updateVisibleBand);
+    };
+
+    updateVisibleBand();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, [isInView]);
 
   useEffect(() => {
     technologies.forEach((t) => {
@@ -324,6 +364,7 @@ const TechnologiesSection = () => {
               icons={TECH_ICONS}
               rectsRef={rectsRef}
               dragRef={dragRef}
+              visibleBandRef={visibleBandRef}
               isInView={isInView}
               isVisible={isVisible}
               isMobile={isMobile}

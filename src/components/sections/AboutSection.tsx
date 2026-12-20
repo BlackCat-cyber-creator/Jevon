@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { m } from "framer-motion";
 
 import { services } from "../../constants";
@@ -23,36 +23,75 @@ const ServiceCard: React.FC<IServiceCardProps> = ({
   skills,
   icon,
   enableTilt,
-}) => (
-  <m.div
-    variants={fadeIn("up", "spring", index * 0.1, 0.65)}
-    className="group relative w-full rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6 backdrop-blur-xl transition-all duration-300 hover:border-amber-400/30 hover:bg-slate-900/90 hover:shadow-gold-glow flex flex-col justify-between"
-    style={
-      enableTilt
-        ? {
-            transform: "perspective(1000px)",
-            transition: "transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease",
-          }
-        : undefined
-    }
-    onMouseMove={
-      enableTilt
-        ? (e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
-            const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
-            e.currentTarget.style.transform = `perspective(1000px) rotateX(${y}deg) rotateY(${x}deg)`;
-          }
-        : undefined
-    }
-    onMouseLeave={
-      enableTilt
-        ? (e) => {
-            e.currentTarget.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
-          }
-        : undefined
-    }
-  >
+}) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const tiltRafRef = useRef<number | null>(null);
+  const pendingTiltRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (tiltRafRef.current !== null) {
+        cancelAnimationFrame(tiltRafRef.current);
+      }
+    };
+  }, []);
+
+  return (
+    <m.div
+      ref={cardRef}
+      variants={fadeIn("up", "spring", index * 0.1, 0.65)}
+      className="group relative w-full rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6 transition-[border-color,background-color,box-shadow] duration-300 hover:border-amber-400/30 hover:bg-slate-900/90 hover:shadow-gold-glow flex flex-col justify-between"
+      style={
+        enableTilt
+          ? {
+              transform: "perspective(1000px)",
+              transition: "transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease",
+            }
+          : undefined
+      }
+      onMouseEnter={
+        enableTilt
+          ? (e) => {
+              rectRef.current = e.currentTarget.getBoundingClientRect();
+            }
+          : undefined
+      }
+      onMouseMove={
+        enableTilt
+          ? (e) => {
+              const rect = rectRef.current ?? e.currentTarget.getBoundingClientRect();
+              rectRef.current = rect;
+              const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+              const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+              pendingTiltRef.current = { x, y };
+              if (tiltRafRef.current !== null) return;
+              tiltRafRef.current = requestAnimationFrame(() => {
+                tiltRafRef.current = null;
+                const el = cardRef.current;
+                const pt = pendingTiltRef.current;
+                pendingTiltRef.current = null;
+                if (el && pt) {
+                  el.style.transform = `perspective(1000px) rotateX(${pt.y}deg) rotateY(${pt.x}deg)`;
+                }
+              });
+            }
+          : undefined
+      }
+      onMouseLeave={
+        enableTilt
+          ? (e) => {
+              rectRef.current = null;
+              pendingTiltRef.current = null;
+              if (tiltRafRef.current !== null) {
+                cancelAnimationFrame(tiltRafRef.current);
+                tiltRafRef.current = null;
+              }
+              e.currentTarget.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+            }
+          : undefined
+      }
+    >
     <div>
       {/* Accent number */}
       <div className="absolute top-4 right-4 font-mono text-xs font-bold text-amber-400/40 group-hover:text-amber-400/80 transition-colors">
@@ -102,7 +141,8 @@ const ServiceCard: React.FC<IServiceCardProps> = ({
       </div>
     )}
   </m.div>
-);
+  );
+};
 
 const AboutSection = () => {
   const enableTilt = useMediaQuery("(hover: hover)");

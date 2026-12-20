@@ -67,7 +67,7 @@ const App = () => {
           </main>
 
           {/* Footer */}
-          <footer className="relative z-10 border-t border-amber-500/10 bg-slate-950/95 py-7 px-6 sm:px-16 backdrop-blur-xl">
+          <footer className="relative z-10 border-t border-amber-500/10 bg-slate-950/95 py-7 px-6 sm:px-16">
             <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="h-9 w-9 rounded-xl border border-amber-400/30 bg-amber-500/10 p-1.5 flex items-center justify-center">

@@ -18,7 +18,7 @@ const ProjectCard: React.FC<{
 
   return (
     <div
-      className="group relative flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden backdrop-blur-xl transition-all duration-300 hover:border-amber-400/30 hover:shadow-gold-glow cursor-pointer"
+      className="group relative flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden transition-all duration-300 hover:border-amber-400/30 hover:shadow-gold-glow cursor-pointer"
       onClick={onOpen}
       role="button"
       tabIndex={0}
@@ -121,7 +121,7 @@ const FeaturedProjectCard: React.FC<{
           onOpen();
         }
       }}
-      className="group relative mt-8 grid cursor-pointer grid-cols-1 overflow-hidden rounded-2xl border border-amber-400/25 bg-slate-900/70 backdrop-blur-xl transition-all duration-300 hover:border-amber-400/50 hover:shadow-gold-glow lg:grid-cols-[1.08fr_1fr]"
+      className="group relative mt-8 grid cursor-pointer grid-cols-1 overflow-hidden rounded-2xl border border-amber-400/25 bg-slate-900/70 transition-all duration-300 hover:border-amber-400/50 hover:shadow-gold-glow lg:grid-cols-[1.08fr_1fr]"
     >
       {/* Cover art */}
       <div className="relative min-h-[220px] overflow-hidden bg-slate-950 sm:min-h-[280px] lg:min-h-[380px]">

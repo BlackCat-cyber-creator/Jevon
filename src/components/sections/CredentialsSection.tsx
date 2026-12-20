@@ -37,7 +37,7 @@ const CredentialsSection = () => {
             target="_blank"
             rel="noopener noreferrer"
             variants={fadeIn("up", "spring", 0.08 * index, 0.6)}
-            className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur-xl transition-all duration-300 hover:border-amber-400/40 hover:bg-slate-900/90 hover:shadow-gold-glow"
+            className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-5 transition-all duration-300 hover:border-amber-400/40 hover:bg-slate-900/90 hover:shadow-gold-glow"
           >
             <div>
               <div className="flex items-start justify-between gap-3">

@@ -33,6 +33,7 @@
   transform: translate3d(0, 0, 0.1px);
   position: relative;
   touch-action: pan-y;
+  contain: layout style;
 }
 
 .pc-card-wrapper::before {
@@ -84,6 +85,7 @@
 .pc-card:hover,
 .pc-card.active {
   transition: none;
+  will-change: transform;
   transform: translate3d(0, 0, 0.1px) rotateX(var(--rotate-y)) rotateY(var(--rotate-x));
 }
 
@@ -275,7 +277,7 @@
   color: rgba(255, 255, 255, 0.9);
   cursor: pointer;
   transition: all 0.2s ease;
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .pc-contact-btn:hover {

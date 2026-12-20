@@ -13,7 +13,7 @@ function notifyListeners() {
 export function setModelProgress(url: string, pct: number) {
   const clamped = Math.max(0, Math.min(100, Math.round(pct)));
   const prev = progressMap.get(url) ?? 0;
-  if (clamped > prev || clamped === 100) {
+  if (clamped > prev) {
     progressMap.set(url, clamped);
     notifyListeners();
   }

@@ -1,8 +1,10 @@
-import { Suspense, lazy, useState, useEffect, useRef } from "react";
+import { Suspense, lazy, memo, useState, useEffect, useRef } from "react";
 import { ArrowDown, ArrowRight, ChevronRight } from "lucide-react";
 
 import { config } from "../../constants/config";
 import { styles } from "../../constants/styles";
+import { useIntersectionObserver } from "../../hooks/useIntersectionObserver";
+import { usePageVisibility } from "../../hooks/usePageVisibility";
 import { CanvasLoadingOverlay } from "../layout/CanvasLoader";
 
 const ShipInBottleCanvas = lazy(() => import("../canvas/ShipInBottleCanvas"));
@@ -15,38 +17,14 @@ const badgeStyles = [
 
 const badgeDots = ["bg-rose-400", "bg-cyan-400", "bg-amber-400"];
 
-const HeroSection = () => {
+const HeroTypewriter = memo(({ active }: { active: boolean }) => {
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
 
-  // Pause video when scrolled out of view to save GPU/CPU video decoder cycles
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+    if (!active) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Typewriter rotation
-  useEffect(() => {
     const titles = config.hero.titles;
     const currentTitle = titles[currentTitleIndex];
     let timeout: ReturnType<typeof setTimeout>;
@@ -69,7 +47,37 @@ const HeroSection = () => {
     }
 
     return () => clearTimeout(timeout);
-  }, [displayedText, isDeleting, currentTitleIndex]);
+  }, [active, displayedText, isDeleting, currentTitleIndex]);
+
+  return (
+    <div className="flex items-center gap-2 text-xl sm:text-2xl lg:text-3xl font-semibold text-cyan-300 min-h-[40px] mt-3">
+      <ChevronRight size={22} className="text-amber-400 flex-shrink-0" />
+      <span className="font-mono">{displayedText}</span>
+      <span className="inline-block w-[2px] h-6 bg-cyan-400 animate-pulse ml-0.5" />
+    </div>
+  );
+});
+
+HeroTypewriter.displayName = "HeroTypewriter";
+
+const HeroSection = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useIntersectionObserver(sectionRef, true, 0.1);
+  const isVisible = usePageVisibility();
+  const isHeroActive = isInView && isVisible;
+
+  // Pause video when scrolled out of view or tab hidden to save GPU/CPU video decoder cycles
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (isHeroActive) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [isHeroActive]);
 
   return (
     <section
@@ -117,11 +125,7 @@ const HeroSection = () => {
           </h1>
 
           {/* Typewriter subtitle */}
-          <div className="flex items-center gap-2 text-xl sm:text-2xl lg:text-3xl font-semibold text-cyan-300 min-h-[40px] mt-3">
-            <ChevronRight size={22} className="text-amber-400 flex-shrink-0" />
-            <span className="font-mono">{displayedText}</span>
-            <span className="inline-block w-[2px] h-6 bg-cyan-400 animate-pulse ml-0.5" />
-          </div>
+          <HeroTypewriter active={isHeroActive} />
 
           {/* Tagline */}
           <p className="text-slate-300/90 text-sm sm:text-base lg:text-lg leading-relaxed mt-4 font-light max-w-xl">

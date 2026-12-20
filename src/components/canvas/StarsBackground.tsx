@@ -1,4 +1,4 @@
-import { Suspense, useRef, useState } from "react";
+import { Suspense, memo, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { PointMaterial, Points, Preload } from "@react-three/drei";
 import * as THREE from "three";
@@ -24,7 +24,7 @@ function generateSpherePoints(count: number, radius: number): Float32Array {
   return points;
 }
 
-const StarsBackground = ({ isMobile }: { isMobile: boolean }) => {
+const StarsBackground = memo(({ isMobile }: { isMobile: boolean }) => {
   const ref = useRef<THREE.Points>(null);
   const [sphere] = useState<Float32Array>(() =>
     generateSpherePoints(isMobile ? 500 : 900, 1.4)
@@ -51,7 +51,9 @@ const StarsBackground = ({ isMobile }: { isMobile: boolean }) => {
       </Points>
     </group>
   );
-};
+});
+
+StarsBackground.displayName = "StarsBackground";
 
 const StarsBackgroundCanvas = () => {
   const isMobile = useMediaQuery("(max-width: 768px)");
@@ -59,14 +61,29 @@ const StarsBackgroundCanvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useIntersectionObserver(containerRef, true);
 
+  const cameraConfig = useMemo(
+    () => ({ position: [0, 0, 1] as [number, number, number] }),
+    []
+  );
+  const glConfig = useMemo(
+    () => ({
+      preserveDrawingBuffer: false,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      powerPreference: "low-power" as WebGLPowerPreference,
+    }),
+    []
+  );
+
   return (
     <div ref={containerRef} className="absolute inset-0 z-[-1] h-full w-full pointer-events-none">
       <WebGLErrorBoundary>
         <Canvas
-          camera={{ position: [0, 0, 1] }}
+          camera={cameraConfig}
           dpr={[1, 1]}
           frameloop={isInView && isVisible ? "always" : "never"}
-          gl={{ preserveDrawingBuffer: false, antialias: false, powerPreference: "low-power" }}
+          gl={glConfig}
         >
           <Suspense fallback={null}>
             <StarsBackground isMobile={isMobile} />
@@ -78,4 +95,4 @@ const StarsBackgroundCanvas = () => {
   );
 };
 
-export default StarsBackgroundCanvas;
+export default memo(StarsBackgroundCanvas);

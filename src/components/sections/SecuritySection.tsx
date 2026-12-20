@@ -166,7 +166,7 @@ const SecuritySection = () => {
             <m.article
               key={card.title}
               variants={fadeIn("up", "spring", 0.1 + index * 0.12, 0.7)}
-              className={`group relative flex flex-col overflow-hidden rounded-2xl border p-6 sm:p-7 backdrop-blur-xl transition-all duration-300 ${a.card}`}
+              className={`group relative flex flex-col overflow-hidden rounded-2xl border p-6 sm:p-7 transition-all duration-300 ${a.card}`}
             >
               <div className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${a.bar}`} />
               <div
@@ -241,7 +241,7 @@ const SecuritySection = () => {
               <m.div
                 key={phase.step}
                 variants={fadeIn("up", "spring", 0.05 * index, 0.55)}
-                className="group relative flex flex-col rounded-2xl border border-slate-800 bg-slate-900/60 p-4 backdrop-blur-xl transition-all duration-300 hover:border-amber-400/30 hover:bg-slate-900/90"
+                className="group relative flex flex-col rounded-2xl border border-slate-800 bg-slate-900/60 p-4 transition-all duration-300 hover:border-amber-400/30 hover:bg-slate-900/90"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[11px] font-bold tracking-widest text-amber-400/80">
@@ -263,7 +263,7 @@ const SecuritySection = () => {
 
       {/* Toolkit */}
       <m.div variants={fadeIn("up", "tween", 0.2, 0.7)} className="mt-10">
-        <div className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/50 p-5 sm:p-6 backdrop-blur-xl sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/50 p-5 sm:p-6 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2.5 sm:w-56 flex-shrink-0">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-500/10 text-amber-300">
               <Terminal size={16} />
