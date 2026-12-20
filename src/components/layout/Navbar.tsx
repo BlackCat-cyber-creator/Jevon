@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import { styles } from "../../constants/styles";
 import { navLinks } from "../../constants";
 import { config } from "../../constants/config";
-import { GithubIcon, InstagramIcon } from "../atoms/Icons";
+import { GithubIcon, InstagramIcon, LinkedinIcon } from "../atoms/Icons";
 
 const Navbar = () => {
   const [active, setActive] = useState<string>("");
@@ -132,6 +132,16 @@ const Navbar = () => {
             </a>
 
             <a
+              href={config.html.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              className="flex items-center justify-center h-9 w-9 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-sky-400/40 hover:text-sky-400 transition-all"
+            >
+              <LinkedinIcon size={16} />
+            </a>
+
+            <a
               href={config.html.instagram}
               target="_blank"
               rel="noopener noreferrer"
@@ -190,6 +200,14 @@ const Navbar = () => {
                     className="text-amber-400 flex items-center gap-1.5 hover:text-amber-300 transition-colors"
                   >
                     <GithubIcon size={14} /> GitHub
+                  </a>
+                  <a
+                    href={config.html.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sky-400 flex items-center gap-1.5 hover:text-sky-300 transition-colors"
+                  >
+                    <LinkedinIcon size={14} /> LinkedIn
                   </a>
                   <a
                     href={config.html.instagram}

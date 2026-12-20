@@ -10,7 +10,7 @@ import CredentialsSection from "./components/sections/CredentialsSection";
 import TechnologiesSection from "./components/sections/TechnologiesSection";
 import ProjectsSection from "./components/sections/ProjectsSection";
 import { config } from "./constants/config";
-import { GithubIcon, InstagramIcon } from "./components/atoms/Icons";
+import { GithubIcon, InstagramIcon, LinkedinIcon } from "./components/atoms/Icons";
 
 const Contact = lazy(() => import("./components/sections/Contact"));
 const StarsBackgroundCanvas = lazy(() => import("./components/canvas/StarsBackground"));
@@ -92,6 +92,15 @@ const App = () => {
                   className="hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <GithubIcon size={14} /> GitHub
+                </a>
+                <a
+                  href={config.html.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="hover:text-sky-400 transition-colors flex items-center gap-1.5"
+                >
+                  <LinkedinIcon size={14} /> LinkedIn
                 </a>
                 <a
                   href={config.html.instagram}

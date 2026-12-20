@@ -85,4 +85,5 @@ Only list credentials you have actually earned, and always link the public verif
 
 * **Portfolio**: [jevon-one.vercel.app](https://jevon-one.vercel.app)
 * **GitHub**: [BlackCat-cyber-creator](https://github.com/BlackCat-cyber-creator)
+* **LinkedIn**: [Jevon Naldo Yoshield](https://www.linkedin.com/in/jevon-yoshield-1714aa286/)
 * **Instagram**: [@jevon.n.shield](https://www.instagram.com/jevon.n.shield/)
