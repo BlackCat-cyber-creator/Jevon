@@ -103,11 +103,34 @@ const ProjectCard: React.FC<{
   );
 };
 
+const FEATURED_BADGE_STYLES = {
+  rose: {
+    pill: "border-rose-400/40 text-rose-300",
+    dot: "bg-rose-400",
+  },
+  cyan: {
+    pill: "border-cyan-400/40 text-cyan-300",
+    dot: "bg-cyan-400",
+  },
+  amber: {
+    pill: "border-amber-400/40 text-amber-300",
+    dot: "bg-amber-400",
+  },
+  emerald: {
+    pill: "border-emerald-400/40 text-emerald-300",
+    dot: "bg-emerald-400",
+  },
+  blue: {
+    pill: "border-blue-400/40 text-blue-300",
+    dot: "bg-blue-400",
+  },
+} as const;
+
 const FeaturedProjectCard: React.FC<{
   project: TProject;
   onOpen: () => void;
 }> = ({ project, onOpen }) => {
-  const { name, description, tags, image, eyebrow, highlights, githubLink, websiteLink } = project;
+  const { name, description, tags, image, eyebrow, badges, featuredLabel, highlights, githubLink, websiteLink } = project;
 
   return (
     <div
@@ -134,17 +157,24 @@ const FeaturedProjectCard: React.FC<{
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/5 to-slate-950/30 lg:bg-gradient-to-r lg:from-slate-950/10 lg:via-transparent lg:to-slate-900/95" />
 
-        <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/40 bg-slate-950/75 px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-rose-300 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-rose-400" /> Red Team
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-slate-950/75 px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-cyan-300 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" /> Blue Team
-          </span>
-        </div>
+        {badges && badges.length > 0 && (
+          <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
+            {badges.map((badge) => {
+              const tone = FEATURED_BADGE_STYLES[badge.color];
+              return (
+                <span
+                  key={badge.label}
+                  className={`inline-flex items-center gap-1.5 rounded-full border bg-slate-950/75 px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider backdrop-blur-md ${tone.pill}`}
+                >
+                  <span className={`h-1.5 w-1.5 rounded-full ${tone.dot}`} /> {badge.label}
+                </span>
+              );
+            })}
+          </div>
+        )}
 
         <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-slate-950/75 px-3 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-amber-300 backdrop-blur-md">
-          <span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> Flagship Case Study
+          <span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> {featuredLabel || "Flagship Case Study"}
         </span>
 
         {/* Quick action links (only when links exist) */}

@@ -5,12 +5,17 @@ import pertamina from "../assets/pertamina.webp";
 import jobit from "../assets/jobit.webp";
 import tripguide from "../assets/tripguide.webp";
 import redops from "../assets/redops.webp";
+import dutaEdukasi from "../assets/duta-edukasi.webp";
 
 export const projects: TProject[] = [
   {
     name: "Aegis Range — Red/Blue Operations Lab",
     eyebrow: "Flagship · Security Engineering",
     featured: true,
+    badges: [
+      { label: "Red Team", color: "rose" },
+      { label: "Blue Team", color: "cyan" },
+    ],
     description:
       "An LLM-augmented red/blue operations lab built on the open-source ARTEX engine (credited upstream) — hardened with sandboxed workers, an egress allowlist, a recording proxy, approval gates and evidence-bound findings.",
     tags: [
@@ -27,6 +32,33 @@ export const projects: TProject[] = [
       "Human approval queue, hard token/turn budgets and a quiet/balanced noise governor keep engagements in scope and production-safe.",
       "Blue-team controls: loopback-only console, encrypted secrets, supply-chain audit (pinned source, digest-pinned bases, backdoor checks) and upstream drift tracking.",
       "Operator CLI + governance: doctor, health, backup/restore, authorization/ROE checklist, stop conditions and cleanup runbook.",
+    ],
+  },
+  {
+    name: "Duta e-dukasi — Open STEM & AI Learning Portal",
+    eyebrow: "Flagship · AI Systems & Open Education",
+    featured: true,
+    badges: [
+      { label: "AI & MCP", color: "blue" },
+      { label: "Open Education", color: "emerald" },
+    ],
+    description:
+      "Free K-12 Mathematics, Science & Olympiad portal (444 prerendered pages, 191 rubric-graded papers, 2,225 structured solutions) paired with a Socratic Gemini RAG tutor and public read-only MCP Server & OpenAPI 3.1 layer.",
+    tags: [
+      { name: "React 19", color: "blue-text-gradient" },
+      { name: "MCP Server", color: "cyan-text-gradient" },
+      { name: "Gemini RAG", color: "green-text-gradient" },
+      { name: "Firebase", color: "orange-text-gradient" },
+      { name: "SEO / GEO", color: "pink-text-gradient" },
+    ],
+    image: dutaEdukasi,
+    websiteLink: "https://dutaedukasi.vercel.app",
+    githubLink: "https://github.com/BlackCat-cyber-creator/duta-edukasi",
+    highlights: [
+      "Full-stack K-12 STEM platform serving 130+ Kurikulum Merdeka chapters, 36 AMC modules, 191 structured olympiad/exam papers (OSN, AMC, SASMO, IGCSE, TKA), and printable QR-linked A4 worksheets.",
+      "Public read-only, student-safe MCP Server (/mcp), REST API (/api/ai/*), OpenAPI 3.1 spec, and llms.txt corpus engineered to expose curriculum and practice stems without leaking answer keys.",
+      "Socratic AI Study Assistant on Firebase Auth + Gemini with BM25 content chunk retrieval, thinking-budget guardrails, and sub-second failover.",
+      "Static prerendering of 444 HTML + Markdown twins with KaTeX MathML, Knowledge Graph JSON-LD, incremental streaming IndexNow, and offline PWA support.",
     ],
   },
   {

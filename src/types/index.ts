@@ -13,6 +13,13 @@ export type TProject = {
   featured?: boolean;
   /** Small uppercase label shown above the title on the flagship card. */
   eyebrow?: string;
+  /** Optional status pills shown on the flagship cover image. */
+  badges?: {
+    label: string;
+    color: "rose" | "cyan" | "amber" | "emerald" | "blue";
+  }[];
+  /** Optional label for the bottom-left pill on the flagship card. */
+  featuredLabel?: string;
 };
 
 export type TTechnology = {
