@@ -92,6 +92,16 @@ export const credentials: TCredential[] = [
       "Intermediate C++ (OpenEDG C++ Institute): object-oriented programming, classes, constructors, inheritance, polymorphism, exception handling, operators, enums, and the standard library.",
   },
   {
+    name: "C++ Advanced",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "1770a349-55d8-4bb0-9c33-66f3a73d4794",
+    verifyUrl:
+      "https://www.credly.com/badges/e35f3c33-4bd5-47ba-8fe7-0226dcec80c7/public_url",
+    summary:
+      "Advanced C++ (OpenEDG C++ Institute): Standard Template Library containers, iterators, algorithms, sorting and merging, templates and generic programming, streams and file I/O, and utilities.",
+  },
+  {
     name: "Python Essentials 2",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
