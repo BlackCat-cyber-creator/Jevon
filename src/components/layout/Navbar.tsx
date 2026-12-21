@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import { styles } from "../../constants/styles";
@@ -6,15 +6,98 @@ import { navLinks } from "../../constants";
 import { config } from "../../constants/config";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "../atoms/Icons";
 
+/** Reference line (px from the viewport top, just below the fixed navbar) used to pick the section in view. */
+const SPY_LINE = 140;
+/** `.hash-span` pulls every section up by 90px, so its visible content starts 90px below its border-box top. */
+const HASH_SPAN_OFFSET = 90;
+/** How long after the last scroll event a (smooth) scroll is considered settled. */
+const SCROLL_SETTLE_MS = 140;
+/** Safety net: release a clicked-link lock if no scroll event fires (e.g. the target is already in view). */
+const CLICK_LOCK_FALLBACK_MS = 1800;
+
+/**
+ * Scroll-spy based on real scroll geometry rather than IntersectionObserver ratios:
+ * tall sections (Proof, Arsenal) can never reach an observer threshold inside a
+ * narrow rootMargin band, which previously left the underline stuck on the last
+ * short section ("Hail Captain"). Geometry works for sections of any height.
+ */
+const getActiveSectionId = (): string => {
+  const doc = document.documentElement;
+  const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
+
+  if (atBottom) {
+    // Short trailing sections may never reach the reference line, so pin the last
+    // nav section that actually exists in the DOM.
+    for (let i = navLinks.length - 1; i >= 0; i -= 1) {
+      if (document.getElementById(navLinks[i].id)) return navLinks[i].id;
+    }
+    return "";
+  }
+
+  let current = "";
+  for (const link of navLinks) {
+    const section = document.getElementById(link.id);
+    if (!section) continue;
+    const contentTop = section.getBoundingClientRect().top + HASH_SPAN_OFFSET;
+    if (contentTop <= SPY_LINE) current = link.id;
+  }
+  return current;
+};
+
 const Navbar = () => {
-  const [active, setActive] = useState<string>("");
+  const [active, setActive] = useState<string>(() =>
+    typeof window !== "undefined" ? getActiveSectionId() : ""
+  );
   const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(() =>
     typeof window !== "undefined" ? window.scrollY > 40 : false
   );
 
+  // While a nav link's smooth scroll is in flight, keep that link highlighted
+  // instead of flickering through every section it passes.
+  const clickLockRef = useRef<string | null>(null);
+  const settleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const syncActive = useCallback(() => {
+    const next = getActiveSectionId();
+    setActive((prev) => (prev === next ? prev : next));
+  }, []);
+
+  const releaseClickLock = useCallback(
+    (resync: boolean) => {
+      clickLockRef.current = null;
+      if (settleTimerRef.current) {
+        clearTimeout(settleTimerRef.current);
+        settleTimerRef.current = null;
+      }
+      if (fallbackTimerRef.current) {
+        clearTimeout(fallbackTimerRef.current);
+        fallbackTimerRef.current = null;
+      }
+      if (resync) syncActive();
+    },
+    [syncActive]
+  );
+
+  const handleNavClick = (id: string) => {
+    // Highlight the clicked link immediately; the browser performs the native
+    // anchor scroll (honouring `scroll-behavior` and `prefers-reduced-motion`).
+    clickLockRef.current = id;
+    setActive(id);
+    setToggle(false);
+
+    if (settleTimerRef.current) {
+      clearTimeout(settleTimerRef.current);
+      settleTimerRef.current = null;
+    }
+    if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
+    fallbackTimerRef.current = setTimeout(() => releaseClickLock(true), CLICK_LOCK_FALLBACK_MS);
+  };
+
   useEffect(() => {
     let isScrolled = window.scrollY > 40;
+    let rafId = 0;
 
     const handleScroll = () => {
       const shouldBeScrolled = window.scrollY > 40;
@@ -22,56 +105,44 @@ const Navbar = () => {
         isScrolled = shouldBeScrolled;
         setScrolled(shouldBeScrolled);
       }
-    };
 
-    const observed = new Set<Element>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const intersectingEntry = entries.find((entry) => entry.isIntersecting);
-        if (intersectingEntry) {
-          setActive((prev) =>
-            prev === intersectingEntry.target.id ? prev : intersectingEntry.target.id
-          );
-        }
-      },
-      { rootMargin: "-25% 0px -50% 0px", threshold: 0.1 }
-    );
-
-    let mutationObserver: MutationObserver | null = null;
-
-    const observeSections = () => {
-      document.querySelectorAll("section[id]").forEach((section) => {
-        if (!observed.has(section)) {
-          observed.add(section);
-          observer.observe(section);
-        }
-      });
-
-      const contactSection = document.getElementById("contact");
-      if (contactSection && observed.has(contactSection)) {
-        mutationObserver?.disconnect();
-        mutationObserver = null;
+      if (clickLockRef.current) {
+        // Smooth scroll in progress: keep the clicked link pinned and re-sync
+        // with the real scroll position once scrolling settles.
+        if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
+        settleTimerRef.current = setTimeout(() => releaseClickLock(true), SCROLL_SETTLE_MS);
+        return;
       }
+
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        syncActive();
+      });
     };
 
-    observeSections();
-
-    // Re-observe only until lazy-loaded #contact mounts into DOM, then disconnect
-    const contactSection = document.getElementById("contact");
-    if (!contactSection || !observed.has(contactSection)) {
-      const root = document.getElementById("main-content") ?? document.body;
-      mutationObserver = new MutationObserver(observeSections);
-      mutationObserver.observe(root, { childList: true, subtree: true });
-    }
+    const handleResize = () => {
+      if (clickLockRef.current) return;
+      syncActive();
+    };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleResize);
+
+    // Lazy sections (e.g. #contact) and hash jumps settle after mount; re-sync once.
+    const mountSyncTimer = window.setTimeout(() => {
+      if (!clickLockRef.current) syncActive();
+    }, 350);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      observer.disconnect();
-      mutationObserver?.disconnect();
+      window.removeEventListener("resize", handleResize);
+      window.clearTimeout(mountSyncTimer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
+      if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
     };
-  }, []);
+  }, [releaseClickLock, syncActive]);
 
   useEffect(() => {
     if (!toggle) return;
@@ -96,6 +167,9 @@ const Navbar = () => {
           href="#hero"
           onClick={(e) => {
             e.preventDefault();
+            releaseClickLock(false);
+            setActive("");
+            setToggle(false);
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           className="flex items-center gap-2.5 sm:gap-3 group max-w-[75%] sm:max-w-none"
@@ -121,7 +195,12 @@ const Navbar = () => {
                     isActive ? "text-amber-300 font-semibold" : "text-slate-300 hover:text-white"
                   }`}
                 >
-                  <a href={`#${nav.id}`} className="py-1 block">
+                  <a
+                    href={`#${nav.id}`}
+                    onClick={() => handleNavClick(nav.id)}
+                    aria-current={isActive ? "location" : undefined}
+                    className="py-1 block"
+                  >
                     {nav.title}
                   </a>
                   {isActive && (
@@ -197,7 +276,12 @@ const Navbar = () => {
                           : "text-slate-200 hover:bg-slate-800 hover:text-white"
                       }`}
                     >
-                      <a href={`#${nav.id}`} onClick={() => setToggle(false)} className="block">
+                      <a
+                        href={`#${nav.id}`}
+                        onClick={() => handleNavClick(nav.id)}
+                        aria-current={active === nav.id ? "location" : undefined}
+                        className="block"
+                      >
                         {nav.title}
                       </a>
                     </li>

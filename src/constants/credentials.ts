@@ -1,7 +1,10 @@
 /**
  * Verified certifications, badges and credentials.
  *
- * Ordered from advanced / most specialized to foundational / introductory.
+ * Ordered from advanced / most specialized to foundational / introductory, with
+ * related credentials grouped into tracks (security → C++ → Python → JavaScript/HTML
+ * → data → Linux/OS/hardware → networking → intro/AI). Each track runs from its
+ * most advanced credential down to its foundational one.
  *
  * Only add credentials you have actually earned. Each entry should link to the
  * issuer's public verification page (Credly, Cisco NetAcad, AttackIQ, etc.) so
@@ -72,14 +75,14 @@ export const credentials: TCredential[] = [
       "Securing hosts and endpoints: network attacks and mitigations, wireless security, Windows and Linux fundamentals, antimalware and host-based intrusion prevention.",
   },
   {
-    name: "C++ Essentials 1",
+    name: "C++ Advanced",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
-    credentialId: "6dff08d7-f4cd-43cd-8f9e-b3d05e3d2646",
+    credentialId: "1770a349-55d8-4bb0-9c33-66f3a73d4794",
     verifyUrl:
-      "https://www.credly.com/badges/50958a3c-4721-4083-9f88-f888f7940d31/public_url",
+      "https://www.credly.com/badges/e35f3c33-4bd5-47ba-8fe7-0226dcec80c7/public_url",
     summary:
-      "C++ programming foundations (OpenEDG C++ Institute): data types, flow control, functions, arrays, pointers and memory management, exceptions, namespaces, and I/O.",
+      "Advanced C++ (OpenEDG C++ Institute): Standard Template Library containers, iterators, algorithms, sorting and merging, templates and generic programming, streams and file I/O, and utilities.",
   },
   {
     name: "C++ Essentials 2",
@@ -92,14 +95,14 @@ export const credentials: TCredential[] = [
       "Intermediate C++ (OpenEDG C++ Institute): object-oriented programming, classes, constructors, inheritance, polymorphism, exception handling, operators, enums, and the standard library.",
   },
   {
-    name: "C++ Advanced",
+    name: "C++ Essentials 1",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
-    credentialId: "1770a349-55d8-4bb0-9c33-66f3a73d4794",
+    credentialId: "6dff08d7-f4cd-43cd-8f9e-b3d05e3d2646",
     verifyUrl:
-      "https://www.credly.com/badges/e35f3c33-4bd5-47ba-8fe7-0226dcec80c7/public_url",
+      "https://www.credly.com/badges/50958a3c-4721-4083-9f88-f888f7940d31/public_url",
     summary:
-      "Advanced C++ (OpenEDG C++ Institute): Standard Template Library containers, iterators, algorithms, sorting and merging, templates and generic programming, streams and file I/O, and utilities.",
+      "C++ programming foundations (OpenEDG C++ Institute): data types, flow control, functions, arrays, pointers and memory management, exceptions, namespaces, and I/O.",
   },
   {
     name: "Python Essentials 2",
@@ -112,6 +115,16 @@ export const credentials: TCredential[] = [
       "Intermediate Python: modules, packages, exceptions, file processing, generators, iterators, and object-oriented programming.",
   },
   {
+    name: "Python Essentials 1",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "886b3719-ffbd-4025-ac8b-5a94dd7af87e",
+    verifyUrl:
+      "https://www.credly.com/badges/48c920c1-9fbb-4c2b-b3e4-b0db618df246/public_url",
+    summary:
+      "Python programming fundamentals: syntax, data types, control flow, functions, collections, exceptions, and the Python Standard Library.",
+  },
+  {
     name: "JavaScript Essentials 2",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
@@ -120,6 +133,26 @@ export const credentials: TCredential[] = [
       "https://www.credly.com/badges/d2a3ee61-8d92-441d-b3c3-7728969b04e6/public_url",
     summary:
       "Advanced JavaScript: object-oriented programming with classes and prototypes, built-in objects, Map and Set, and asynchronous programming.",
+  },
+  {
+    name: "JavaScript Essentials 1",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "74f7dda0-2b41-4af9-b0fc-3426e734d527",
+    verifyUrl:
+      "https://www.credly.com/badges/2a65f9df-808b-454d-9da6-6526ce7242f3/public_url",
+    summary:
+      "JavaScript fundamentals: variables, operators, control flow, functions, data types, debugging, and algorithmic problem solving.",
+  },
+  {
+    name: "HTML Essentials",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "4653062d-8a82-456d-a3dc-db3e05e2fbd1",
+    verifyUrl:
+      "https://www.credly.com/badges/dc7253bb-aef3-40a5-b075-520f8acb6823/public_url",
+    summary:
+      "HTML5 fundamentals: document structure, text formatting, hyperlinks, multimedia, forms, accessibility, and web development best practices.",
   },
   {
     name: "Data Science Essentials with Python",
@@ -140,6 +173,16 @@ export const credentials: TCredential[] = [
       "https://www.credly.com/badges/6082ce93-5edb-4bdb-9f70-0a9293430b71/public_url",
     summary:
       "Hands-on data analytics: the analytics process, data formats and acquisition, data preparation and transformation, basic statistics, and analysis with Excel, SQL, Tableau and other tools.",
+  },
+  {
+    name: "Introduction to Data Science",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "96101988-2c98-4dee-88fd-186131fd6a22",
+    verifyUrl:
+      "https://www.credly.com/badges/6e99fc96-2484-4b57-aa8e-ee89f6209833/public_url",
+    summary:
+      "Data science foundations: data collection, validation and analysis, and the roles and career paths in data analytics, data engineering, data science and AI/ML.",
   },
   {
     name: "Linux Essentials",
@@ -192,44 +235,14 @@ export const credentials: TCredential[] = [
       "Networking foundations: network types and media, IPv4 addressing, protocols, transport and application services, wireless access, and building a home network with Packet Tracer.",
   },
   {
-    name: "Python Essentials 1",
+    name: "Find Insights with AI",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
-    credentialId: "886b3719-ffbd-4025-ac8b-5a94dd7af87e",
+    credentialId: "3930155d-b972-4313-800f-cfaec80cf172",
     verifyUrl:
-      "https://www.credly.com/badges/48c920c1-9fbb-4c2b-b3e4-b0db618df246/public_url",
+      "https://www.credly.com/badges/82147c91-24d5-43db-a1a1-6e70b3709e8f/public_url",
     summary:
-      "Python programming fundamentals: syntax, data types, control flow, functions, collections, exceptions, and the Python Standard Library.",
-  },
-  {
-    name: "JavaScript Essentials 1",
-    issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
-    credentialId: "74f7dda0-2b41-4af9-b0fc-3426e734d527",
-    verifyUrl:
-      "https://www.credly.com/badges/2a65f9df-808b-454d-9da6-6526ce7242f3/public_url",
-    summary:
-      "JavaScript fundamentals: variables, operators, control flow, functions, data types, debugging, and algorithmic problem solving.",
-  },
-  {
-    name: "HTML Essentials",
-    issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
-    credentialId: "4653062d-8a82-456d-a3dc-db3e05e2fbd1",
-    verifyUrl:
-      "https://www.credly.com/badges/dc7253bb-aef3-40a5-b075-520f8acb6823/public_url",
-    summary:
-      "HTML5 fundamentals: document structure, text formatting, hyperlinks, multimedia, forms, accessibility, and web development best practices.",
-  },
-  {
-    name: "Introduction to Data Science",
-    issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
-    credentialId: "96101988-2c98-4dee-88fd-186131fd6a22",
-    verifyUrl:
-      "https://www.credly.com/badges/6e99fc96-2484-4b57-aa8e-ee89f6209833/public_url",
-    summary:
-      "Data science foundations: data collection, validation and analysis, and the roles and career paths in data analytics, data engineering, data science and AI/ML.",
+      "AI-assisted qualitative analysis: thematic analysis of text data in spreadsheets, LLM prompting, AI tool selection, and keeping a human in the loop for reliable decisions.",
   },
   {
     name: "Introduction to Modern AI",
@@ -240,16 +253,6 @@ export const credentials: TCredential[] = [
       "https://www.credly.com/badges/93e89ae9-4a76-4257-a9a0-727e3595f9d3/public_url",
     summary:
       "Practical AI literacy: prompting chatbots, computer vision, machine translation, and how modern AI models work.",
-  },
-  {
-    name: "Find Insights with AI",
-    issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
-    credentialId: "3930155d-b972-4313-800f-cfaec80cf172",
-    verifyUrl:
-      "https://www.credly.com/badges/82147c91-24d5-43db-a1a1-6e70b3709e8f/public_url",
-    summary:
-      "AI-assisted qualitative analysis: thematic analysis of text data in spreadsheets, LLM prompting, AI tool selection, and keeping a human in the loop for reliable decisions.",
   },
   {
     name: "Introduction to Cybersecurity",
