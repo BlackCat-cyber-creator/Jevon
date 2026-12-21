@@ -102,6 +102,16 @@ export const credentials: TCredential[] = [
       "Data analysis with Python: Pandas, Matplotlib, data cleaning, exploratory analysis, visualization, and communicating insights through guided projects.",
   },
   {
+    name: "Data Analytics Essentials",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "ed178169-fd3e-46f2-a2d6-ae52eede7198",
+    verifyUrl:
+      "https://www.credly.com/badges/6082ce93-5edb-4bdb-9f70-0a9293430b71/public_url",
+    summary:
+      "Hands-on data analytics: the analytics process, data formats and acquisition, data preparation and transformation, basic statistics, and analysis with Excel, SQL, Tableau and other tools.",
+  },
+  {
     name: "Linux Essentials",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
@@ -162,6 +172,16 @@ export const credentials: TCredential[] = [
       "HTML5 fundamentals: document structure, text formatting, hyperlinks, multimedia, forms, accessibility, and web development best practices.",
   },
   {
+    name: "Introduction to Data Science",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "96101988-2c98-4dee-88fd-186131fd6a22",
+    verifyUrl:
+      "https://www.credly.com/badges/6e99fc96-2484-4b57-aa8e-ee89f6209833/public_url",
+    summary:
+      "Data science foundations: data collection, validation and analysis, and the roles and career paths in data analytics, data engineering, data science and AI/ML.",
+  },
+  {
     name: "Introduction to Modern AI",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
@@ -170,6 +190,16 @@ export const credentials: TCredential[] = [
       "https://www.credly.com/badges/93e89ae9-4a76-4257-a9a0-727e3595f9d3/public_url",
     summary:
       "Practical AI literacy: prompting chatbots, computer vision, machine translation, and how modern AI models work.",
+  },
+  {
+    name: "Find Insights with AI",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "3930155d-b972-4313-800f-cfaec80cf172",
+    verifyUrl:
+      "https://www.credly.com/badges/82147c91-24d5-43db-a1a1-6e70b3709e8f/public_url",
+    summary:
+      "AI-assisted qualitative analysis: thematic analysis of text data in spreadsheets, LLM prompting, AI tool selection, and keeping a human in the loop for reliable decisions.",
   },
   {
     name: "Introduction to Cybersecurity",
