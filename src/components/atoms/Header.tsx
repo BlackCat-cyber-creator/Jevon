@@ -4,6 +4,7 @@ import { Compass, Cpu, Gem, Send, Sparkles } from "lucide-react";
 
 import { styles } from "../../constants/styles";
 import { textVariant } from "../../utils/motion";
+import { WarRoomIcon } from "./Icons";
 
 interface IHeader {
   useMotion: boolean;
@@ -14,6 +15,9 @@ interface IHeader {
 
 const getSectionIcon = (subtitle: string) => {
   const lower = subtitle.toLowerCase();
+  if (lower.includes("war room")) {
+    return <WarRoomIcon size={13} className="text-amber-400" />;
+  }
   if (lower.includes("manifesto") || lower.includes("voyage") || lower.includes("seadog")) {
     return <Compass size={13} className="text-amber-400" />;
   }

@@ -61,3 +61,39 @@ export const LinkedinIcon: React.FC<{ size?: number; className?: string }> = ({
     <circle cx="4" cy="4" r="2" />
   </svg>
 );
+
+/**
+ * Bespoke War Room emblem: crossed cutlasses in the same line style as the
+ * section icon set. One cutlass stands for red-team offense, its mirrored
+ * twin for blue-team defense.
+ */
+export const WarRoomIcon: React.FC<{ size?: number; className?: string }> = ({
+  size = 13,
+  className = "",
+}) => {
+  const cutlass = (
+    <>
+      <path d="M6.3 16.4 C10.6 14.3 16.9 9.9 20.9 3 C21.4 8.8 15.9 15.1 7.9 17.9 Z" />
+      <path d="M5.1 16.1 L7.9 18.9" />
+      <path d="M4.2 19.8 L5.9 18.1" />
+    </>
+  );
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {cutlass}
+      <g transform="translate(24 0) scale(-1 1)">{cutlass}</g>
+    </svg>
+  );
+};
