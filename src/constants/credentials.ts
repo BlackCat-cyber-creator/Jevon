@@ -32,6 +32,36 @@ export const credentials: TCredential[] = [
       "Offensive security and penetration testing: recon, enumeration, exploitation, social engineering, reporting, and security tools.",
   },
   {
+    name: "Cyber Threat Management",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "a36f1f60-33e8-43c6-b553-7addb468e074",
+    verifyUrl:
+      "https://www.credly.com/badges/8fb1479d-ddce-4736-82b8-5ffac1a37e53/public_url",
+    summary:
+      "Governance, risk and incident response: security policies and compliance, vulnerability assessment, risk management, threat intelligence, digital forensics, and evidence handling.",
+  },
+  {
+    name: "Network Defense",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "25627fe0-c7c8-438c-bbdc-aa38792edba4",
+    verifyUrl:
+      "https://www.credly.com/badges/6396ef81-0ed7-4dc3-9392-e5894fa2b6b5/public_url",
+    summary:
+      "Defending networks in depth: access control lists, firewalls and zone-based policy, cloud security, cryptography, network hardening, log analysis, and evaluating security alerts.",
+  },
+  {
+    name: "Endpoint Security",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "512e2111-cd3c-4509-81d9-f37111172f2e",
+    verifyUrl:
+      "https://www.credly.com/badges/7380fdf0-f3a8-4455-9017-7bb3737f5aa6/public_url",
+    summary:
+      "Securing hosts and endpoints: network attacks and mitigations, wireless security, Windows and Linux fundamentals, antimalware and host-based intrusion prevention.",
+  },
+  {
     name: "Python Essentials 2",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
@@ -70,6 +100,16 @@ export const credentials: TCredential[] = [
       "https://www.credly.com/badges/37d3bab9-9067-44d4-8e60-bcae4d10270e/public_url",
     summary:
       "Linux fundamentals with NDG: command line, file management, users and permissions, backups, system security, and basic scripting.",
+  },
+  {
+    name: "Networking Basics",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "0d34f622-49b9-4af9-af3e-39f6af53703d",
+    verifyUrl:
+      "https://www.credly.com/badges/cf9a8f57-a11c-49e9-9613-b5c67215b291/public_url",
+    summary:
+      "Networking foundations: network types and media, IPv4 addressing, protocols, transport and application services, wireless access, and building a home network with Packet Tracer.",
   },
   {
     name: "Python Essentials 1",
