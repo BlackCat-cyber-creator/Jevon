@@ -72,6 +72,16 @@ export const credentials: TCredential[] = [
       "Securing hosts and endpoints: network attacks and mitigations, wireless security, Windows and Linux fundamentals, antimalware and host-based intrusion prevention.",
   },
   {
+    name: "C++ Essentials 1",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "6dff08d7-f4cd-43cd-8f9e-b3d05e3d2646",
+    verifyUrl:
+      "https://www.credly.com/badges/50958a3c-4721-4083-9f88-f888f7940d31/public_url",
+    summary:
+      "C++ programming foundations (OpenEDG C++ Institute): data types, flow control, functions, arrays, pointers and memory management, exceptions, namespaces, and I/O.",
+  },
+  {
     name: "Python Essentials 2",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
