@@ -132,6 +132,26 @@ export const credentials: TCredential[] = [
       "Linux fundamentals with NDG: command line, file management, users and permissions, backups, system security, and basic scripting.",
   },
   {
+    name: "Operating Systems Basics",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "77e01861-c7d6-48ba-9a8f-c55795e4a70e",
+    verifyUrl:
+      "https://www.credly.com/badges/ee404767-e49c-4dda-b4f5-d8ddc59bf8c0/public_url",
+    summary:
+      "Operating system fundamentals: Windows, Linux, Android and iOS, OS security and hardening, task and file management, and mobile device network connectivity and email.",
+  },
+  {
+    name: "Computer Hardware Basics",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "6ea478c1-0cf5-48d1-8d8b-d35f117054bd",
+    verifyUrl:
+      "https://www.credly.com/badges/1c358cd8-5a1c-46c4-a8b0-6134f1bbb8bf/public_url",
+    summary:
+      "PC and mobile hardware fundamentals: personal computers, laptops and mobile devices, component installation and upgrades, preventive maintenance, and basic troubleshooting.",
+  },
+  {
     name: "Networking Devices and Initial Configuration",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
