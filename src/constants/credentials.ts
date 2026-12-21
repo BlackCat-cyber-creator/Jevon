@@ -32,6 +32,16 @@ export const credentials: TCredential[] = [
       "Offensive security and penetration testing: recon, enumeration, exploitation, social engineering, reporting, and security tools.",
   },
   {
+    name: "Junior Cybersecurity Analyst Career Path",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "eedfd6d7-5768-42d3-abb6-69695d655756",
+    verifyUrl:
+      "https://www.credly.com/badges/fb2f81ff-4f63-4fb3-893a-acd044953580/public_url",
+    summary:
+      "Path-level capstone badge for the Junior Cybersecurity Analyst career path: network, endpoint and cloud defense, access control, firewalls, cryptography, security governance, vulnerability assessment, risk management, and incident response.",
+  },
+  {
     name: "Cyber Threat Management",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
@@ -100,6 +110,16 @@ export const credentials: TCredential[] = [
       "https://www.credly.com/badges/37d3bab9-9067-44d4-8e60-bcae4d10270e/public_url",
     summary:
       "Linux fundamentals with NDG: command line, file management, users and permissions, backups, system security, and basic scripting.",
+  },
+  {
+    name: "Networking Devices and Initial Configuration",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "ba3d1771-299a-4571-a232-7b6d456fc81a",
+    verifyUrl:
+      "https://www.credly.com/badges/1e1681ed-dd4a-4517-846a-ce8665592dce/public_url",
+    summary:
+      "Building small Cisco networks: IOS device configuration, IPv4 subnetting, ARP, DNS and DHCP, routing and transport protocols, Ethernet, hierarchical network design, and cloud and virtualization basics.",
   },
   {
     name: "Networking Basics",
