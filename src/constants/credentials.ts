@@ -82,6 +82,16 @@ export const credentials: TCredential[] = [
       "C++ programming foundations (OpenEDG C++ Institute): data types, flow control, functions, arrays, pointers and memory management, exceptions, namespaces, and I/O.",
   },
   {
+    name: "C++ Essentials 2",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "8eee8ff3-785f-4492-ab86-bb030a06be2a",
+    verifyUrl:
+      "https://www.credly.com/badges/06c10186-fbf5-4e37-b375-667074a52b37/public_url",
+    summary:
+      "Intermediate C++ (OpenEDG C++ Institute): object-oriented programming, classes, constructors, inheritance, polymorphism, exception handling, operators, enums, and the standard library.",
+  },
+  {
     name: "Python Essentials 2",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
