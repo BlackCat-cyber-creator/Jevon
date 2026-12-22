@@ -33,6 +33,7 @@ export const projects: TProject[] = [
       "Blue-team controls: loopback-only console, encrypted secrets, supply-chain audit (pinned source, digest-pinned bases, backdoor checks) and upstream drift tracking.",
       "Operator CLI + governance: doctor, health, backup/restore, authorization/ROE checklist, stop conditions and cleanup runbook.",
     ],
+    githubLink: "https://github.com/BlackCat-cyber-creator/aegis-range",
   },
   {
     name: "Duta e-dukasi — Open STEM & AI Learning Portal",
