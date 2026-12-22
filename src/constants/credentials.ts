@@ -45,6 +45,16 @@ export const credentials: TCredential[] = [
       "Path-level capstone badge for the Junior Cybersecurity Analyst career path: network, endpoint and cloud defense, access control, firewalls, cryptography, security governance, vulnerability assessment, risk management, and incident response.",
   },
   {
+    name: "Cybersecurity Defense Analyst Career Path",
+    issuer: "Cisco Networking Academy",
+    issued: "Dec 2026",
+    credentialId: "4426c6df-b118-41aa-a90d-8e88f07f2027",
+    verifyUrl:
+      "https://www.credly.com/badges/0ec92a64-c7e3-461f-b4a0-5b7d3a6487b0/public_url",
+    summary:
+      "Path-level badge for the Cisco/Splunk Cybersecurity Defense Analyst career path: threat landscape, SOC operations, Splunk search and data tools, investigation workflows, threat intelligence, incident response, and threat hunting.",
+  },
+  {
     name: "Cyber Threat Management",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
