@@ -17,7 +17,7 @@ export const projects: TProject[] = [
       { label: "Blue Team", color: "cyan" },
     ],
     description:
-      "An LLM-augmented red/blue operations lab built on the open-source ARTEX engine (credited upstream) — hardened with sandboxed workers, an egress allowlist, a recording proxy, approval gates and evidence-bound findings.",
+      "LLM-driven red-team engine: planner/workers, disposable Docker workers, egress allowlist, recording MITM proxy, approval queue and budgets — with guarded defaults, a setup bootstrap, PowerShell operator CLI (doctor pre-flight audit, backup/restore, check-upstream drift watch), rules-of-engagement templates and supply-chain/backdoor checks.",
     tags: [
       { name: "Red Team", color: "red-text-gradient" },
       { name: "Blue Team", color: "cyan-text-gradient" },
@@ -27,11 +27,11 @@ export const projects: TProject[] = [
     ],
     image: redops,
     highlights: [
-      "Upstream credit: runs open-source ARTEX v0.7.2 (BaaRai/ARTEX, AGPL-3.0). My work is the zero-trust wrapper, hardening, operator CLI and engagement governance around it.",
-      "Sandboxed per-task workers, egress allowlist and a recording MITM proxy bind every finding to real traffic evidence.",
-      "Human approval queue, hard token/turn budgets and a quiet/balanced noise governor keep engagements in scope and production-safe.",
-      "Blue-team controls: loopback-only console, encrypted secrets, supply-chain audit (pinned source, digest-pinned bases, backdoor checks) and upstream drift tracking.",
-      "Operator CLI + governance: doctor, health, backup/restore, authorization/ROE checklist, stop conditions and cleanup runbook.",
+      "Planner/worker LLM red-team engine: workers run recon and exploit tooling in disposable per-task Docker sandboxes, never on the host.",
+      "Egress allowlist + recording MITM proxy: worker traffic stays inside approved scope, and findings are bound to real request/response evidence.",
+      "Human-in-the-loop by default: target gate, approval queue for sensitive tool calls, hard token/turn budgets and a quiet/balanced noise governor.",
+      "Guarded defaults + setup bootstrap: loopback-only console, required sandbox, generated secrets and a pinned upstream checkout.",
+      "PowerShell operator CLI + governance: doctor pre-flight audit, up/down, backup/restore, check-upstream drift watch, rules-of-engagement templates and supply-chain/backdoor checks.",
     ],
     githubLink: "https://github.com/BlackCat-cyber-creator/aegis-range",
   },
