@@ -3,7 +3,7 @@ export const config = {
     title: "Jevon Naldo Yoshield (Cap'n J) | Red Team Operator, Blue Team Defender & AI Systems Architect",
     fullName: "Jevon Naldo Yoshield",
     siteUrl: "https://jevon-one.vercel.app",
-    email: "jevonyoshield@email.com",
+    email: "jevon.naldo@gmail.com",
     github: "https://github.com/BlackCat-cyber-creator",
     linkedin: "https://www.linkedin.com/in/jevon-naldo-yoshield/",
     instagram: "https://www.instagram.com/jevon.n.shield/",

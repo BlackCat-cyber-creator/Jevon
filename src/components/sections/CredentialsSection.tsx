@@ -53,17 +53,7 @@ const CredentialsSection = () => {
   const hasExtraCredentials = extraCredentials.length > 0;
   const isExpanded = showAll && hasExtraCredentials;
 
-  const countDetail = !hasExtraCredentials
-    ? `all ${totalCount} shown`
-    : isExpanded
-      ? `showing all ${totalCount}`
-      : `${primaryCount} shown`;
-
-  const helperText = hasExtraCredentials
-    ? `Ordered advanced → foundational · ${
-        isExpanded ? `showing all ${totalCount}` : `top ${primaryCount} shown`
-      } · click any badge for details & verification`
-    : "Ordered advanced → foundational · click any badge for details & verification";
+  const helperText = "Ordered advanced → foundational · click any badge for details & verification";
 
   const renderCredentialCard = (credential: TCredential, index: number, isExtra = false) => {
     const reveal = isExtra
@@ -136,12 +126,6 @@ const CredentialsSection = () => {
           <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/60 px-2.5 py-1">
             <BadgeCheck size={12} className="text-emerald-400" />
             {totalCount} verified credentials
-            <span className="text-slate-600" aria-hidden="true">
-              &middot;
-            </span>
-            <span className={isExpanded || !hasExtraCredentials ? "text-emerald-300" : "text-amber-300/90"}>
-              {countDetail}
-            </span>
           </span>
           <span className="text-slate-500">{helperText}</span>
         </div>
@@ -185,7 +169,7 @@ const CredentialsSection = () => {
                 aria-hidden="true"
                 className={`flex-shrink-0 transition-transform duration-300 ${isExpanded ? "rotate-180" : "group-hover:translate-y-0.5"}`}
               />
-              {isExpanded ? `Show ${primaryCount} advanced only` : `Show all ${totalCount} credentials`}
+              {isExpanded ? `Show ${primaryCount} advanced only` : "Show all"}
             </button>
           </div>
         )}

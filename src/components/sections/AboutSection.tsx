@@ -193,7 +193,7 @@ const AboutSection = () => {
         >
           <UserProfileCard
             name="Jevon"
-            title="Red/Blue"
+            title="Captain"
             handle="jevon.n.shield"
             status="Online"
             contactText="Contact"

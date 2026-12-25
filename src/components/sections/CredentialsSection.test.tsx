@@ -71,29 +71,26 @@ describe("CredentialsSection", () => {
   it("exposes an accessible toggle that expands all credentials and collapses back to 6", async () => {
     renderSection();
 
-    const toggle = screen.getByRole("button", { name: `Show all ${credentials.length} credentials` });
+    const toggle = screen.getByRole("button", { name: "Show all" });
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     expect(toggle.getAttribute("aria-controls")).toBe("credentials-grid");
     expect(document.getElementById("credentials-grid")).toBeTruthy();
 
     expect(screen.getByText(`${credentials.length} verified credentials`)).toBeTruthy();
-    expect(screen.getByText("6 shown")).toBeTruthy();
 
     fireEvent.click(toggle);
 
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(toggle.textContent).toContain("Show 6 advanced only");
     expect(screen.getAllByRole("button", { name: CARD_NAME })).toHaveLength(credentials.length);
-    expect(screen.getByText(`showing all ${credentials.length}`)).toBeTruthy();
 
     fireEvent.click(toggle);
 
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    expect(toggle.textContent).toContain(`Show all ${credentials.length} credentials`);
+    expect(toggle.textContent).toContain("Show all");
 
     await waitFor(() => {
       expect(screen.getAllByRole("button", { name: CARD_NAME })).toHaveLength(6);
     });
-    expect(screen.getByText("6 shown")).toBeTruthy();
   });
 });
