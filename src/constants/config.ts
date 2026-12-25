@@ -5,7 +5,7 @@ export const config = {
     siteUrl: "https://jevon-one.vercel.app",
     email: "jevonyoshield@email.com",
     github: "https://github.com/BlackCat-cyber-creator",
-    linkedin: "https://www.linkedin.com/in/jevon-naldo-yoshield-1714aa286/",
+    linkedin: "https://www.linkedin.com/in/jevon-naldo-yoshield/",
     instagram: "https://www.instagram.com/jevon.n.shield/",
     location: "Indonesia (Worldwide Remote)",
   },

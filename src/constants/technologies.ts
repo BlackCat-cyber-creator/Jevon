@@ -1,5 +1,6 @@
 import type { TTechnology } from "../types";
 
+import agentGuardrails from "../assets/tech/agent-guardrails.webp";
 import aiAgents from "../assets/tech/ai-agents.webp";
 import blueTeamSoc from "../assets/tech/blue-team-soc.webp";
 import docker from "../assets/tech/docker.webp";
@@ -14,6 +15,8 @@ import owaspAppsec from "../assets/tech/owasp-appsec.webp";
 import python from "../assets/tech/python.webp";
 import reactjs from "../assets/tech/reactjs.webp";
 import redTeamOps from "../assets/tech/red-team-ops.webp";
+import securityTestHarnesses from "../assets/tech/security-test-harnesses.webp";
+import semgrepSast from "../assets/tech/semgrep-sast.webp";
 import tailwind from "../assets/tech/tailwind.webp";
 import threejs from "../assets/tech/threejs.webp";
 import typescript from "../assets/tech/typescript.webp";
@@ -57,7 +60,7 @@ export const techClusters: ITechCluster[] = [
       },
       {
         name: "Semgrep (SAST)",
-        icon: owaspAppsec,
+        icon: semgrepSast,
         level: "Advanced",
         description:
           "Custom static-analysis rules for unsafe LLM-agent patterns, annotated positive/negative rule fixtures and CI self-scans — proven in AgentGuard Lab.",
@@ -90,14 +93,14 @@ export const techClusters: ITechCluster[] = [
       },
       {
         name: "Agent Guardrails",
-        icon: aiAgents,
+        icon: agentGuardrails,
         level: "Advanced",
         description:
           "Deterministic policy outside the model: tenant-scoped tools, recipient allowlists, single-use human approvals, egress DLP, output redaction and audit logs.",
       },
       {
         name: "Security Test Harnesses",
-        icon: python,
+        icon: securityTestHarnesses,
         level: "Advanced",
         description:
           "Vulnerable-vs-guarded pytest harnesses with negative controls and hard negatives for OWASP LLM02 disclosure and LLM06 excessive agency — see AgentGuard Lab.",

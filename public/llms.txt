@@ -5,7 +5,7 @@
 - **Website:** https://jevon-one.vercel.app/
 - **Email:** jevonyoshield@email.com
 - **GitHub:** https://github.com/BlackCat-cyber-creator
-- **LinkedIn:** https://www.linkedin.com/in/jevon-naldo-yoshield-1714aa286/
+- **LinkedIn:** https://www.linkedin.com/in/jevon-naldo-yoshield/
 - **Instagram:** https://www.instagram.com/jevon.n.shield/
 
 ## Security Operations (Red Team & Blue Team)
