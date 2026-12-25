@@ -66,7 +66,7 @@ export const projects: TProject[] = [
   {
     name: "AgentGuard Lab",
     description:
-      "Runnable Python proof of deterministic guardrails for OWASP LLM02 Sensitive Information Disclosure and LLM06 Excessive Agency: synthetic two-tenant tool-calling agent, vulnerable-vs-guarded pytest suite, human approval gates, egress DLP and custom Semgrep rules.",
+      "Guardrails for LLM agents that read, remember, and act: tenant-scoped tools, egress DLP, human approvals, 41 deterministic tests and 4 Semgrep rules against cross-tenant leaks, secret spills and unapproved actions.",
     tags: [
       { name: "AI Security", color: "orange-text-gradient" },
       { name: "Semgrep", color: "green-text-gradient" },
