@@ -46,13 +46,13 @@ export const config = {
       p: "Arsenal of the High Seas",
       h2: "Conquered Tech.",
       content:
-        "17 interactive 3D orbs across offensive security, blue team operations, AI agents, full-stack frameworks and 3D WebGL.",
+        "20 interactive 3D orbs across offensive security, blue team operations, AI agents, LLM guardrails, full-stack frameworks and 3D WebGL.",
     },
     works: {
       p: "Grand Heists & Booty",
       h2: "Featured Treasures.",
       content:
-        "A flagship red/blue operations lab, production AI systems, and full-stack web platforms.",
+        "A flagship red/blue operations lab, deterministic LLM-agent guardrails, production AI systems, and full-stack web platforms.",
     },
     contact: {
       p: "Dispatch A Carrier Pigeon",

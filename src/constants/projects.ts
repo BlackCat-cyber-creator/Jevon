@@ -6,6 +6,7 @@ import jobit from "../assets/jobit.webp";
 import tripguide from "../assets/tripguide.webp";
 import redops from "../assets/redops.webp";
 import dutaEdukasi from "../assets/duta-edukasi.webp";
+import agentguardLab from "../assets/agentguard-lab.svg";
 
 export const projects: TProject[] = [
   {
@@ -60,6 +61,24 @@ export const projects: TProject[] = [
       "Public read-only, student-safe MCP Server (/mcp), REST API (/api/ai/*), OpenAPI 3.1 spec, and llms.txt corpus engineered to expose curriculum and practice stems without leaking answer keys.",
       "Socratic AI Study Assistant on Firebase Auth + Gemini with BM25 content chunk retrieval, thinking-budget guardrails, and sub-second failover.",
       "Static prerendering of 444 HTML + Markdown twins with KaTeX MathML, Knowledge Graph JSON-LD, incremental streaming IndexNow, and offline PWA support.",
+    ],
+  },
+  {
+    name: "AgentGuard Lab — LLM Guardrails",
+    description:
+      "Runnable Python proof of deterministic guardrails for OWASP LLM02 Sensitive Information Disclosure and LLM06 Excessive Agency: synthetic two-tenant tool-calling agent, vulnerable-vs-guarded pytest suite, human approval gates, egress DLP and custom Semgrep rules.",
+    tags: [
+      { name: "AI Security", color: "orange-text-gradient" },
+      { name: "Semgrep", color: "green-text-gradient" },
+      { name: "Python", color: "blue-text-gradient" },
+      { name: "Guardrails", color: "pink-text-gradient" },
+    ],
+    image: agentguardLab,
+    githubLink: "https://github.com/BlackCat-cyber-creator/agent-guard-lab",
+    highlights: [
+      "41 passing pytest tests (12 Sensitive Information Disclosure, 18 Excessive Agency, 8 hard negatives, 3 Semgrep checks) run each scenario against an intentionally vulnerable runtime and a guarded runtime — no real secrets, no LLM API keys, no external calls.",
+      "Guardrail layer outside the model: tenant-scoped tool calls, recipient allowlist, egress DLP, single-use human approvals bound to exact arguments, tool/side-effect budgets and a secret-free audit log.",
+      "4 custom Semgrep rules with annotated positive/negative fixtures (17 ruleid, 16 ok) verified with semgrep test (4/4) plus a 0-finding self-scan of the guarded package; GitHub Actions CI runs the suite.",
     ],
   },
   {

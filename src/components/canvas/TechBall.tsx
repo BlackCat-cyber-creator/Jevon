@@ -189,7 +189,7 @@ const TechBallsStage: React.FC<ITechBallsStageProps> = memo(
         <Suspense fallback={null}>
           {icons.map((icon, i) => (
             <TechBallUnit
-              key={icon}
+              key={`${icon}-${i}`}
               index={i}
               imgUrl={icon}
               registerGroup={registerGroup}

@@ -55,6 +55,13 @@ export const techClusters: ITechCluster[] = [
         description:
           "Web and API exploitation: broken access control, injection, authentication and session flaws, SSRF, business-logic abuse and LLM risks.",
       },
+      {
+        name: "Semgrep (SAST)",
+        icon: owaspAppsec,
+        level: "Advanced",
+        description:
+          "Custom static-analysis rules for unsafe LLM-agent patterns, annotated positive/negative rule fixtures and CI self-scans — proven in AgentGuard Lab.",
+      },
     ],
   },
   {
@@ -80,6 +87,20 @@ export const techClusters: ITechCluster[] = [
         level: "Expert",
         description:
           "Hybrid vector search, pgvector/embeddings, structured outputs, and multimodal Gemini, OpenAI, and Claude integrations.",
+      },
+      {
+        name: "Agent Guardrails",
+        icon: aiAgents,
+        level: "Advanced",
+        description:
+          "Deterministic policy outside the model: tenant-scoped tools, recipient allowlists, single-use human approvals, egress DLP, output redaction and audit logs.",
+      },
+      {
+        name: "Security Test Harnesses",
+        icon: python,
+        level: "Advanced",
+        description:
+          "Vulnerable-vs-guarded pytest harnesses with negative controls and hard negatives for OWASP LLM02 disclosure and LLM06 excessive agency — see AgentGuard Lab.",
       },
     ],
   },

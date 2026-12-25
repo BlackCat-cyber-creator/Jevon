@@ -18,7 +18,7 @@
 ## Core Capabilities (2026)
 
 1. **Red Team Operations & Blue Team Defense:** as above.
-2. **AI Agents & LLM Systems:** Autonomous multi-agent orchestration, Model Context Protocol (MCP) servers, tool calling, LangGraph / CrewAI, RAG & hybrid vector search (pgvector), Gemini / OpenAI / Claude integrations, evals, and guardrails.
+2. **AI Agents & LLM Systems:** Autonomous multi-agent orchestration, Model Context Protocol (MCP) servers, tool calling, LangGraph / CrewAI, RAG & hybrid vector search (pgvector), Gemini / OpenAI / Claude integrations, evals, deterministic agent guardrails, Semgrep (SAST) rules, and security test harnesses.
 3. **Frontend & 3D Web:** React 19, Next.js (App Router, SSR/RSC), TypeScript, Three.js / React Three Fiber, WebGL shaders, Meshopt glTF optimization, Tailwind CSS v4, Framer Motion.
 4. **Backend & Data Systems:** Python / FastAPI, Node.js, PostgreSQL / pgvector, Supabase, MongoDB, Redis, streaming SSE/WebSocket APIs.
 5. **Cloud, DevOps & Edge:** Docker, GitHub Actions CI/CD, Vercel, Cloudflare, Google Cloud Platform / Firebase, Linux, observability.
@@ -27,6 +27,7 @@
 
 - **Aegis Range — Red/Blue Operations Lab (Flagship):** LLM-driven red-team engine: planner/workers, disposable Docker workers, egress allowlist, recording MITM proxy, approval queue and budgets — with guarded defaults, a setup bootstrap, PowerShell operator CLI (doctor pre-flight audit, backup/restore, check-upstream drift watch), rules-of-engagement templates and supply-chain/backdoor checks. Source: https://github.com/BlackCat-cyber-creator/aegis-range
 - **Duta e-dukasi — Open STEM & AI Learning Portal (Flagship):** Free K-12 Mathematics, Science & Olympiad portal (444 prerendered pages, 191 rubric-graded papers, 2,225 structured solutions) paired with a Socratic Gemini RAG tutor and public read-only MCP Server (`/mcp`) & OpenAPI 3.1 layer. Live: https://dutaedukasi.vercel.app/ | AI & MCP Guide: https://dutaedukasi.vercel.app/untuk-ai | GitHub: https://github.com/BlackCat-cyber-creator/duta-edukasi
+- **AgentGuard Lab — LLM Guardrails:** Runnable Python proof of deterministic guardrails, 4 custom Semgrep rules and 41 pytest tests for OWASP LLM02 Sensitive Information Disclosure and LLM06 Excessive Agency (synthetic two-tenant fixture, human approval gates, egress DLP, vulnerable-vs-guarded controls, CI). Source: https://github.com/BlackCat-cyber-creator/agent-guard-lab
 - **Pertamina Logistics & Fuel Engine:** Multi-role commercial fuel allocation and depot queueing platform (React, Firebase, Tailwind CSS, CloudAuth). URL: https://studio--studio-1002881994-2b7ff.us-central1.hosted.app/
 - **AIDOC Diagnostic Intelligence:** AI-powered conversational symptom assessment and risk triage client (React, AI/LLM, FastAPI, Tailwind CSS). URL: https://studio--aidoc-ze7io.us-central1.hosted.app/
 - **Job IT Career Discovery Engine:** Developer job discovery app with geolocation, salary brackets, and tech stack filters (React, REST API, SCSS, RapidAPI). URL: https://job-it-clone-chi.vercel.app/
