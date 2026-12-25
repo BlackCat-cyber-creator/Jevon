@@ -265,6 +265,26 @@ export const credentials: TCredential[] = [
       "Practical AI literacy: prompting chatbots, computer vision, machine translation, and how modern AI models work.",
   },
   {
+    name: "Understanding Generative AI",
+    issuer: "The Open University",
+    issued: "Dec 2026",
+    credentialId: "86201a017424fe01eea74255d32e0f62323f5bfa",
+    verifyUrl:
+      "https://www.open.edu/openlearncreate/badges/badge.php?hash=86201a017424fe01eea74255d32e0f62323f5bfa",
+    summary:
+      "Generative AI foundations (OpenLearn Create): how generative AI and large language models work, benefits and risks including copyright, bias, misinformation, environmental impact and accessibility, and responsible use for legal advice and information.",
+  },
+  {
+    name: "Introduction to cyber security: stay safe online",
+    issuer: "The Open University",
+    issued: "Dec 2026",
+    credentialId: "e62cb5038d28b8b7ec942720b384a83b968d2ec7",
+    verifyUrl:
+      "https://www.open.edu/openlearn/badges/badge.php?hash=e62cb5038d28b8b7ec942720b384a83b968d2ec7",
+    summary:
+      "OpenLearn cyber security foundations (24 CPD points): threat landscape, authentication and passwords, malware and phishing, networking and communications, cryptography, network security, defences and risk management.",
+  },
+  {
     name: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
