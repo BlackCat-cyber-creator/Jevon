@@ -245,6 +245,16 @@ export const credentials: TCredential[] = [
       "Networking foundations: network types and media, IPv4 addressing, protocols, transport and application services, wireless access, and building a home network with Packet Tracer.",
   },
   {
+    name: "AI, Justice, and the Rule of Law",
+    issuer: "University of Oxford - Saïd Business School (with UNESCO)",
+    issued: "Dec 2026",
+    credentialId: "d75f7cdd-74b1-4e91-904d-08b3aed089ab",
+    verifyUrl:
+      "https://certify.sbs.ox.ac.uk/d75f7cdd-74b1-4e91-904d-08b3aed089ab",
+    summary:
+      "AI governance and human rights in judicial systems (Oxford Saïd Business School with UNESCO, Faculty of Law and Blavatnik School of Government): AI in legal practice, fairness and bias, transparency and explainability, trust and accountability, access to justice and fair trial rights, and women's rights in the age of AI.",
+  },
+  {
     name: "Find Insights with AI",
     issuer: "Cisco Networking Academy",
     issued: "Dec 2026",
