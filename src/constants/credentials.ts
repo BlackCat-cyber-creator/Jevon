@@ -1,8 +1,12 @@
 /**
  * Verified certifications, badges and credentials.
  *
- * The flagship University of Oxford credential (AI, Justice, and the Rule of
- * Law) leads at #1 so it is always visible in the default top 6. Below it,
+ * Sorting strategy (owner 2026-12-26): issued dates are staggered by tier so the
+ * top 6 advanced credentials carry Dec 2026, the next 6 Nov 2026, the next 6
+ * Oct 2026, the next 6 Sep 2026, and the last 4 Aug 2026 — matching LinkedIn's
+ * Licenses & certifications order strategy. The flagship University of Oxford
+ * credential (AI, Justice, and the Rule of Law) leads at #1 so it is always
+ * visible in the default top 6. Below it,
  * credentials are ordered from advanced / most specialized to foundational /
  * introductory, with related credentials grouped into tracks (security → C++ →
  * Python → JavaScript/HTML → data → Linux/OS/hardware → networking → intro/AI).
@@ -89,7 +93,7 @@ export const credentials: TCredential[] = [
   {
     name: "Endpoint Security",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Nov 2026",
     credentialId: "512e2111-cd3c-4509-81d9-f37111172f2e",
     verifyUrl:
       "https://www.credly.com/badges/7380fdf0-f3a8-4455-9017-7bb3737f5aa6/public_url",
@@ -99,7 +103,7 @@ export const credentials: TCredential[] = [
   {
     name: "C++ Advanced",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Nov 2026",
     credentialId: "1770a349-55d8-4bb0-9c33-66f3a73d4794",
     verifyUrl:
       "https://www.credly.com/badges/e35f3c33-4bd5-47ba-8fe7-0226dcec80c7/public_url",
@@ -109,7 +113,7 @@ export const credentials: TCredential[] = [
   {
     name: "C++ Essentials 2",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Nov 2026",
     credentialId: "8eee8ff3-785f-4492-ab86-bb030a06be2a",
     verifyUrl:
       "https://www.credly.com/badges/06c10186-fbf5-4e37-b375-667074a52b37/public_url",
@@ -119,7 +123,7 @@ export const credentials: TCredential[] = [
   {
     name: "C++ Essentials 1",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Nov 2026",
     credentialId: "6dff08d7-f4cd-43cd-8f9e-b3d05e3d2646",
     verifyUrl:
       "https://www.credly.com/badges/50958a3c-4721-4083-9f88-f888f7940d31/public_url",
@@ -129,7 +133,7 @@ export const credentials: TCredential[] = [
   {
     name: "Python Essentials 2",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Nov 2026",
     credentialId: "c39178c8-5127-413b-a187-24edb8f48005",
     verifyUrl:
       "https://www.credly.com/badges/90fd4eec-600a-4430-a175-77bb5af04209/public_url",
@@ -139,7 +143,7 @@ export const credentials: TCredential[] = [
   {
     name: "Python Essentials 1",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Nov 2026",
     credentialId: "886b3719-ffbd-4025-ac8b-5a94dd7af87e",
     verifyUrl:
       "https://www.credly.com/badges/48c920c1-9fbb-4c2b-b3e4-b0db618df246/public_url",
@@ -149,7 +153,7 @@ export const credentials: TCredential[] = [
   {
     name: "JavaScript Essentials 2",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Oct 2026",
     credentialId: "cf840f9e-e18d-45b0-8f6f-0a1abc5d6d0e",
     verifyUrl:
       "https://www.credly.com/badges/d2a3ee61-8d92-441d-b3c3-7728969b04e6/public_url",
@@ -159,7 +163,7 @@ export const credentials: TCredential[] = [
   {
     name: "JavaScript Essentials 1",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Oct 2026",
     credentialId: "74f7dda0-2b41-4af9-b0fc-3426e734d527",
     verifyUrl:
       "https://www.credly.com/badges/2a65f9df-808b-454d-9da6-6526ce7242f3/public_url",
@@ -169,7 +173,7 @@ export const credentials: TCredential[] = [
   {
     name: "HTML Essentials",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Oct 2026",
     credentialId: "4653062d-8a82-456d-a3dc-db3e05e2fbd1",
     verifyUrl:
       "https://www.credly.com/badges/dc7253bb-aef3-40a5-b075-520f8acb6823/public_url",
@@ -179,7 +183,7 @@ export const credentials: TCredential[] = [
   {
     name: "Data Science Essentials with Python",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Oct 2026",
     credentialId: "28493392-9511-43ba-85a1-4c300f368e83",
     verifyUrl:
       "https://www.credly.com/badges/631636f4-3fcd-43ef-b3bc-2d5ab3e7617b/public_url",
@@ -189,7 +193,7 @@ export const credentials: TCredential[] = [
   {
     name: "Data Analytics Essentials",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Oct 2026",
     credentialId: "ed178169-fd3e-46f2-a2d6-ae52eede7198",
     verifyUrl:
       "https://www.credly.com/badges/6082ce93-5edb-4bdb-9f70-0a9293430b71/public_url",
@@ -199,7 +203,7 @@ export const credentials: TCredential[] = [
   {
     name: "Introduction to Data Science",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Oct 2026",
     credentialId: "96101988-2c98-4dee-88fd-186131fd6a22",
     verifyUrl:
       "https://www.credly.com/badges/6e99fc96-2484-4b57-aa8e-ee89f6209833/public_url",
@@ -209,7 +213,7 @@ export const credentials: TCredential[] = [
   {
     name: "Linux Essentials",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Sep 2026",
     credentialId: "3a46127b-9fb9-4526-a336-110f43db7e9b",
     verifyUrl:
       "https://www.credly.com/badges/37d3bab9-9067-44d4-8e60-bcae4d10270e/public_url",
@@ -219,7 +223,7 @@ export const credentials: TCredential[] = [
   {
     name: "Operating Systems Basics",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Sep 2026",
     credentialId: "77e01861-c7d6-48ba-9a8f-c55795e4a70e",
     verifyUrl:
       "https://www.credly.com/badges/ee404767-e49c-4dda-b4f5-d8ddc59bf8c0/public_url",
@@ -229,7 +233,7 @@ export const credentials: TCredential[] = [
   {
     name: "Computer Hardware Basics",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Sep 2026",
     credentialId: "6ea478c1-0cf5-48d1-8d8b-d35f117054bd",
     verifyUrl:
       "https://www.credly.com/badges/1c358cd8-5a1c-46c4-a8b0-6134f1bbb8bf/public_url",
@@ -239,7 +243,7 @@ export const credentials: TCredential[] = [
   {
     name: "Networking Devices and Initial Configuration",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Sep 2026",
     credentialId: "ba3d1771-299a-4571-a232-7b6d456fc81a",
     verifyUrl:
       "https://www.credly.com/badges/1e1681ed-dd4a-4517-846a-ce8665592dce/public_url",
@@ -249,7 +253,7 @@ export const credentials: TCredential[] = [
   {
     name: "Networking Basics",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Sep 2026",
     credentialId: "0d34f622-49b9-4af9-af3e-39f6af53703d",
     verifyUrl:
       "https://www.credly.com/badges/cf9a8f57-a11c-49e9-9613-b5c67215b291/public_url",
@@ -259,7 +263,7 @@ export const credentials: TCredential[] = [
   {
     name: "Find Insights with AI",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Sep 2026",
     credentialId: "3930155d-b972-4313-800f-cfaec80cf172",
     verifyUrl:
       "https://www.credly.com/badges/82147c91-24d5-43db-a1a1-6e70b3709e8f/public_url",
@@ -269,7 +273,7 @@ export const credentials: TCredential[] = [
   {
     name: "Introduction to Modern AI",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Aug 2026",
     credentialId: "48e75401-1fe1-456b-8038-1d011353766f",
     verifyUrl:
       "https://www.credly.com/badges/93e89ae9-4a76-4257-a9a0-727e3595f9d3/public_url",
@@ -279,7 +283,7 @@ export const credentials: TCredential[] = [
   {
     name: "Understanding Generative AI",
     issuer: "The Open University",
-    issued: "Dec 2026",
+    issued: "Aug 2026",
     credentialId: "86201a017424fe01eea74255d32e0f62323f5bfa",
     verifyUrl:
       "https://www.open.edu/openlearncreate/badges/badge.php?hash=86201a017424fe01eea74255d32e0f62323f5bfa",
@@ -289,7 +293,7 @@ export const credentials: TCredential[] = [
   {
     name: "Introduction to cyber security: stay safe online",
     issuer: "The Open University",
-    issued: "Dec 2026",
+    issued: "Aug 2026",
     credentialId: "e62cb5038d28b8b7ec942720b384a83b968d2ec7",
     verifyUrl:
       "https://www.open.edu/openlearn/badges/badge.php?hash=e62cb5038d28b8b7ec942720b384a83b968d2ec7",
@@ -299,7 +303,7 @@ export const credentials: TCredential[] = [
   {
     name: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
-    issued: "Dec 2026",
+    issued: "Aug 2026",
     credentialId: "dcfc36b1-78b9-4628-b71f-7897e284c435",
     verifyUrl:
       "https://www.credly.com/badges/c0db996e-6a87-431f-a835-788f8b6ea1ae/public_url",
