@@ -1,10 +1,12 @@
 /**
  * Verified certifications, badges and credentials.
  *
- * Ordered from advanced / most specialized to foundational / introductory, with
- * related credentials grouped into tracks (security → C++ → Python → JavaScript/HTML
- * → data → Linux/OS/hardware → networking → intro/AI). Each track runs from its
- * most advanced credential down to its foundational one.
+ * The flagship University of Oxford credential (AI, Justice, and the Rule of
+ * Law) leads at #1 so it is always visible in the default top 6. Below it,
+ * credentials are ordered from advanced / most specialized to foundational /
+ * introductory, with related credentials grouped into tracks (security → C++ →
+ * Python → JavaScript/HTML → data → Linux/OS/hardware → networking → intro/AI).
+ * Each track runs from its most advanced credential down to its foundational one.
  *
  * Only add credentials you have actually earned. Each entry should link to the
  * issuer's public verification page (Credly, Cisco NetAcad, AttackIQ, etc.) so
@@ -24,6 +26,16 @@ export type TCredential = {
 };
 
 export const credentials: TCredential[] = [
+  {
+    name: "AI, Justice, and the Rule of Law",
+    issuer: "University of Oxford - Saïd Business School (with UNESCO)",
+    issued: "Dec 2026",
+    credentialId: "d75f7cdd-74b1-4e91-904d-08b3aed089ab",
+    verifyUrl:
+      "https://certify.sbs.ox.ac.uk/d75f7cdd-74b1-4e91-904d-08b3aed089ab",
+    summary:
+      "AI governance and human rights in judicial systems (Oxford Saïd Business School with UNESCO, Faculty of Law and Blavatnik School of Government): AI in legal practice, fairness and bias, transparency and explainability, trust and accountability, access to justice and fair trial rights, and women's rights in the age of AI.",
+  },
   {
     name: "Ethical Hacker",
     issuer: "Cisco Networking Academy",
@@ -243,16 +255,6 @@ export const credentials: TCredential[] = [
       "https://www.credly.com/badges/cf9a8f57-a11c-49e9-9613-b5c67215b291/public_url",
     summary:
       "Networking foundations: network types and media, IPv4 addressing, protocols, transport and application services, wireless access, and building a home network with Packet Tracer.",
-  },
-  {
-    name: "AI, Justice, and the Rule of Law",
-    issuer: "University of Oxford - Saïd Business School (with UNESCO)",
-    issued: "Dec 2026",
-    credentialId: "d75f7cdd-74b1-4e91-904d-08b3aed089ab",
-    verifyUrl:
-      "https://certify.sbs.ox.ac.uk/d75f7cdd-74b1-4e91-904d-08b3aed089ab",
-    summary:
-      "AI governance and human rights in judicial systems (Oxford Saïd Business School with UNESCO, Faculty of Law and Blavatnik School of Government): AI in legal practice, fairness and bias, transparency and explainability, trust and accountability, access to justice and fair trial rights, and women's rights in the age of AI.",
   },
   {
     name: "Find Insights with AI",
