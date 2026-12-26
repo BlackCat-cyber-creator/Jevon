@@ -81,7 +81,7 @@ describe("CredentialsSection", () => {
     fireEvent.click(toggle);
 
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    expect(toggle.textContent).toContain("Show 6 advanced only");
+    expect(toggle.textContent).toContain("Show top 6");
     expect(screen.getAllByRole("button", { name: CARD_NAME })).toHaveLength(credentials.length);
 
     fireEvent.click(toggle);

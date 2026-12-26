@@ -32,7 +32,6 @@ describe("ProjectsSection", () => {
     ).toBeNull();
 
     expect(screen.getByText(`${projects.length} projects`)).toBeTruthy();
-    expect(screen.getByText(`top ${INITIAL_VISIBLE_COUNT} shown`)).toBeTruthy();
   });
 
   it("exposes an accessible toggle that expands all projects and collapses back to 6", async () => {
@@ -46,9 +45,8 @@ describe("ProjectsSection", () => {
     fireEvent.click(toggle);
 
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    expect(toggle.textContent).toContain(`Show top ${INITIAL_VISIBLE_COUNT} only`);
+    expect(toggle.textContent).toContain(`Show top ${INITIAL_VISIBLE_COUNT}`);
     expect(screen.getAllByRole("button", { name: CARD_NAME })).toHaveLength(projects.length);
-    expect(screen.getByText(`showing all ${projects.length}`)).toBeTruthy();
     projects.slice(INITIAL_VISIBLE_COUNT).forEach((project) => {
       expect(screen.getByRole("button", { name: `View details for ${project.name}` })).toBeTruthy();
     });
@@ -63,6 +61,5 @@ describe("ProjectsSection", () => {
         INITIAL_VISIBLE_COUNT
       );
     });
-    expect(screen.getByText(`top ${INITIAL_VISIBLE_COUNT} shown`)).toBeTruthy();
   });
 });

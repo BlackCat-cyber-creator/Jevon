@@ -282,12 +282,6 @@ const ProjectsSection = () => {
   const extraFeaturedProjects = extraProjects.filter((project) => project.featured);
   const extraRegularProjects = extraProjects.filter((project) => !project.featured);
 
-  const countDetail = !hasExtraProjects
-    ? `all ${totalCount} shown`
-    : isExpanded
-      ? `showing all ${totalCount}`
-      : `top ${primaryCount} shown`;
-
   return (
     <>
       <section id="work" className={`${styles.padding} relative z-0 mx-auto max-w-7xl`}>
@@ -302,17 +296,6 @@ const ProjectsSection = () => {
           <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/60 px-2.5 py-1">
             <FolderKanban size={12} className="text-amber-400" />
             {totalCount} projects
-            <span className="text-slate-600" aria-hidden="true">
-              &middot;
-            </span>
-            <span
-              className={isExpanded || !hasExtraProjects ? "text-emerald-300" : "text-amber-300/90"}
-            >
-              {countDetail}
-            </span>
-          </span>
-          <span className="text-slate-500">
-            Flagship briefings first &middot; click any project for details &amp; links
           </span>
         </div>
 
@@ -392,7 +375,7 @@ const ProjectsSection = () => {
                   isExpanded ? "rotate-180" : "group-hover:translate-y-0.5"
                 }`}
               />
-              {isExpanded ? `Show top ${primaryCount} only` : "Show all"}
+              {isExpanded ? `Show top ${primaryCount}` : "Show all"}
             </button>
           </div>
         )}

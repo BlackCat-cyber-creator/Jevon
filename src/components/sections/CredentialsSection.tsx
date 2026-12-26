@@ -53,8 +53,6 @@ const CredentialsSection = () => {
   const hasExtraCredentials = extraCredentials.length > 0;
   const isExpanded = showAll && hasExtraCredentials;
 
-  const helperText = "Ordered advanced → foundational · click any badge for details & verification";
-
   const renderCredentialCard = (credential: TCredential, index: number, isExtra = false) => {
     const reveal = isExtra
       ? {
@@ -127,7 +125,6 @@ const CredentialsSection = () => {
             <BadgeCheck size={12} className="text-emerald-400" />
             {totalCount} verified credentials
           </span>
-          <span className="text-slate-500">{helperText}</span>
         </div>
 
         <div id="credentials-grid" className="mt-6">
@@ -169,7 +166,7 @@ const CredentialsSection = () => {
                 aria-hidden="true"
                 className={`flex-shrink-0 transition-transform duration-300 ${isExpanded ? "rotate-180" : "group-hover:translate-y-0.5"}`}
               />
-              {isExpanded ? `Show ${primaryCount} advanced only` : "Show all"}
+              {isExpanded ? `Show top ${primaryCount}` : "Show all"}
             </button>
           </div>
         )}
