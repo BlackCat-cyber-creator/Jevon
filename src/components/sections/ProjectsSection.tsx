@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
+import { AnimatePresence, m, type Transition } from "framer-motion";
+import { ArrowRight, CheckCircle2, ChevronDown, ExternalLink, FolderKanban } from "lucide-react";
 
 import { projects } from "../../constants";
 import { config } from "../../constants/config";
@@ -9,6 +9,14 @@ import { styles } from "../../constants/styles";
 import type { TProject } from "../../types";
 import { GithubIcon } from "../atoms/Icons";
 import ProjectModal from "../modals/ProjectModal";
+
+/** Top projects shown by default (entries stay ordered flagship → compact builds). */
+const INITIAL_VISIBLE_COUNT = 6;
+
+const expandTransition: Transition = {
+  height: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+  opacity: { duration: 0.25, ease: "easeOut" },
+};
 
 const ProjectCard: React.FC<{
   project: TProject;
@@ -260,8 +268,25 @@ const FeaturedProjectCard: React.FC<{
 
 const ProjectsSection = () => {
   const [selectedProject, setSelectedProject] = useState<TProject | null>(null);
-  const featuredProjects = projects.filter((project) => project.featured);
-  const regularProjects = projects.filter((project) => !project.featured);
+  const [showAll, setShowAll] = useState(false);
+
+  const totalCount = projects.length;
+  const primaryProjects = projects.slice(0, INITIAL_VISIBLE_COUNT);
+  const extraProjects = projects.slice(INITIAL_VISIBLE_COUNT);
+  const primaryCount = primaryProjects.length;
+  const hasExtraProjects = extraProjects.length > 0;
+  const isExpanded = showAll && hasExtraProjects;
+
+  const primaryFeaturedProjects = primaryProjects.filter((project) => project.featured);
+  const primaryRegularProjects = primaryProjects.filter((project) => !project.featured);
+  const extraFeaturedProjects = extraProjects.filter((project) => project.featured);
+  const extraRegularProjects = extraProjects.filter((project) => !project.featured);
+
+  const countDetail = !hasExtraProjects
+    ? `all ${totalCount} shown`
+    : isExpanded
+      ? `showing all ${totalCount}`
+      : `top ${primaryCount} shown`;
 
   return (
     <>
@@ -273,25 +298,104 @@ const ProjectsSection = () => {
           {config.sections.works.content}
         </p>
 
-        {/* Flagship case study */}
-        {featuredProjects.map((project) => (
-          <FeaturedProjectCard
-            key={project.name}
-            project={project}
-            onOpen={() => setSelectedProject(project)}
-          />
-        ))}
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-mono text-slate-400">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/60 px-2.5 py-1">
+            <FolderKanban size={12} className="text-amber-400" />
+            {totalCount} projects
+            <span className="text-slate-600" aria-hidden="true">
+              &middot;
+            </span>
+            <span
+              className={isExpanded || !hasExtraProjects ? "text-emerald-300" : "text-amber-300/90"}
+            >
+              {countDetail}
+            </span>
+          </span>
+          <span className="text-slate-500">
+            Flagship briefings first &middot; click any project for details &amp; links
+          </span>
+        </div>
 
-        {/* Compact responsive grid */}
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {regularProjects.map((project) => (
-            <ProjectCard
+        <div id="projects-grid">
+          {/* Flagship case studies */}
+          {primaryFeaturedProjects.map((project) => (
+            <FeaturedProjectCard
               key={project.name}
               project={project}
               onOpen={() => setSelectedProject(project)}
             />
           ))}
+
+          {/* Compact responsive grid */}
+          {primaryRegularProjects.length > 0 && (
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {primaryRegularProjects.map((project) => (
+                <ProjectCard
+                  key={project.name}
+                  project={project}
+                  onOpen={() => setSelectedProject(project)}
+                />
+              ))}
+            </div>
+          )}
+
+          <AnimatePresence initial={false}>
+            {isExpanded && hasExtraProjects && (
+              <m.div
+                key="extra-projects"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={expandTransition}
+                className="overflow-hidden"
+              >
+                {extraFeaturedProjects.map((project) => (
+                  <FeaturedProjectCard
+                    key={project.name}
+                    project={project}
+                    onOpen={() => setSelectedProject(project)}
+                  />
+                ))}
+                {extraRegularProjects.length > 0 && (
+                  <div
+                    className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 ${
+                      extraFeaturedProjects.length > 0 ? "mt-5" : "pt-4 sm:pt-5"
+                    }`}
+                  >
+                    {extraRegularProjects.map((project) => (
+                      <ProjectCard
+                        key={project.name}
+                        project={project}
+                        onOpen={() => setSelectedProject(project)}
+                      />
+                    ))}
+                  </div>
+                )}
+              </m.div>
+            )}
+          </AnimatePresence>
         </div>
+
+        {hasExtraProjects && (
+          <div className="mt-6 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              aria-expanded={isExpanded}
+              aria-controls="projects-grid"
+              className="group inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-slate-900/70 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-300 transition-all duration-300 hover:border-amber-400/60 hover:bg-slate-900 hover:text-amber-200 hover:shadow-gold-glow focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+            >
+              <ChevronDown
+                size={14}
+                aria-hidden="true"
+                className={`flex-shrink-0 transition-transform duration-300 ${
+                  isExpanded ? "rotate-180" : "group-hover:translate-y-0.5"
+                }`}
+              />
+              {isExpanded ? `Show top ${primaryCount} only` : "Show all"}
+            </button>
+          </div>
+        )}
       </section>
 
       {/* Modal portal with proper AnimatePresence exit animations */}
